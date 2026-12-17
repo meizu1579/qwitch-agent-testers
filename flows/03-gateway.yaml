@@ -1,0 +1,57 @@
+# 03 网关启停：启动 → 运行状态/地址断言 → 停止 → 关闭状态断言。
+# 文案来源：dashboard.gatewayStart「启动」/ gatewayStop「关闭」/
+# gatewayRunning「网关运行中」/ gatewayStopped「网关已关闭」/
+# gatewayLocalAddress「网关地址（本机）」；默认接口 OpenAI，地址带 /v1 后缀，
+# 默认端口 8187（settingsUtils gatewayPort 默认值）。
+# 脆弱点：「启动/关闭」在总览卡与底部浮动状态条各有一个，index 0 取 DOM 顺序
+# 第一个（总览卡在前）；若无障碍树顺序变化，两处按钮功能相同，点哪个都等价。
+# 通知权限：workflow 已 adb grant POST_NOTIFICATIONS；下面仍保留系统弹窗
+# 可选处理，防 grant 失效时弹窗挡住断言。
+appId: dev.qwitch.app
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "跳过引导|网关总览"
+    timeout: 60000
+- runFlow:
+    when:
+      visible: "跳过引导"
+    commands:
+      - tapOn: "跳过引导"
+- extendedWaitUntil:
+    visible: "网关总览"
+    timeout: 30000
+# 初始状态：已关闭 + 本机地址完整可见（默认 OpenAI 接口 → /v1 后缀）
+- assertVisible: "网关已关闭"
+- assertVisible: "网关地址（本机）"
+- assertVisible: "http://127\\.0\\.0\\.1:8187/v1"
+- takeScreenshot: screenshots/03-gateway-stopped
+# 启动网关
+- tapOn:
+    text: "启动"
+    index: 0
+# Android 13+ 通知权限弹窗兜底（正常已被 grant，不应出现）
+- runFlow:
+    when:
+      visible: "允许|Allow"
+    commands:
+      - tapOn: "允许|Allow"
+- extendedWaitUntil:
+    visible: "网关运行中"
+    timeout: 30000
+- assertVisible: "网关运行中"
+- assertVisible: "http://127\\.0\\.0\\.1:8187/v1"
+- assertVisible: "关闭"
+- takeScreenshot: screenshots/03-gateway-running
+# 停止网关，状态应回到已关闭且「启动」重新出现
+- tapOn:
+    text: "关闭"
+    index: 0
+- extendedWaitUntil:
+    visible: "网关已关闭"
+    timeout: 30000
+- assertVisible: "网关已关闭"
+- assertVisible: "启动"
+- assertNotVisible: "网关运行中"
+- takeScreenshot: screenshots/03-gateway-stopped-again
