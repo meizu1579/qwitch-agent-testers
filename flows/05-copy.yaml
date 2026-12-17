@@ -1,0 +1,66 @@
+# 05 复制反馈：复制本机地址 / 复制秘钥后按钮短暂变「已复制」；
+# 秘钥「显示/隐藏」切换；「重新生成」只打开确认框再取消，不真正换钥。
+# 文案来源：common.copy「复制」/ common.copied「已复制」/
+# dashboard.gatewayShowKey「显示」/ gatewayHideKey「隐藏」/
+# gatewayRegenerate「重新生成」/ gatewayRegenerateTitle「重新生成秘钥？」/
+# common.cancel「取消」。
+# 脆弱点：
+# - 「已复制」只停留约 1.6 秒（MobileGatewayOverview copyTimer），断言必须紧跟点击，
+#   截图放在断言之后；模拟器卡顿时可能错过窗口而误报。
+# - 「复制」有多个（本机地址 index 0、秘钥 index 1，前提是局域网访问关闭、
+#   没有局域网地址复制按钮）；DOM 顺序变化时 index 会错位。
+# - 重新生成是纯图标按钮，只有 aria-label「重新生成」，WebView 无障碍树
+#   未必暴露，故整段用 runFlow when visible 做可选校验，不作为硬门禁。
+# 安全：秘钥显示后不截图，隐藏后再截图，artifact 里只有掩码。
+appId: dev.qwitch.app
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "跳过引导|网关总览"
+    timeout: 60000
+- runFlow:
+    when:
+      visible: "跳过引导"
+    commands:
+      - tapOn: "跳过引导"
+- extendedWaitUntil:
+    visible: "网关总览"
+    timeout: 30000
+# 复制本机地址（第一个「复制」）
+- tapOn:
+    text: "复制"
+    index: 0
+- assertVisible: "已复制"
+- takeScreenshot: screenshots/05-copy-address
+# 滚动到秘钥行
+- scrollUntilVisible:
+    element:
+      text: "秘钥"
+    direction: DOWN
+    timeout: 15000
+- assertVisible: "显示"
+# 复制秘钥（第二个「复制」；掩码状态下复制的仍是完整秘钥）
+- tapOn:
+    text: "复制"
+    index: 1
+- assertVisible: "已复制"
+# 显示 → 隐藏切换（显示期间不截图，避免完整秘钥进 artifact）
+- tapOn: "显示"
+- assertVisible: "隐藏"
+- tapOn: "隐藏"
+- assertVisible: "显示"
+- takeScreenshot: screenshots/05-copy-secret-masked
+# 重新生成确认框（可选段）：打开后断言警告文案，再取消，不真正换钥
+- runFlow:
+    when:
+      visible: "重新生成"
+    commands:
+      - tapOn: "重新生成"
+      - extendedWaitUntil:
+          visible: "重新生成秘钥？"
+          timeout: 10000
+      - assertVisible: "旧秘钥立即失效，已填旧秘钥的客户端需要换新秘钥。"
+      - takeScreenshot: screenshots/05-copy-regenerate-confirm
+      - tapOn: "取消"
+      - assertNotVisible: "重新生成秘钥？"
