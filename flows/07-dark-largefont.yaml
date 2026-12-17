@@ -1,0 +1,75 @@
+# 07 深色 + 大字体：逐页截图查截断/重叠/对比度。
+# 前置条件（本 flow 自己不设）：workflow 的 dark-largefont job 在启动应用前
+# 已执行 adb shell cmd uimode night yes 与 settings put system font_scale 1.3，
+# Qwitch 主题默认跟随系统。单独本地跑本 flow 前请先手动执行那两条 adb 命令，
+# 否则截到的只是浅色默认字号。
+# 之所以独立 job：系统级设置改完再还原容易污染常规套件的截图，且 clearState
+# 只清应用数据、不清系统字体/深色设置。
+# 断言只查页标题仍在无障碍树中（大字体下视觉截断不影响文本节点），
+# 布局好坏靠截图人工/视觉比对，这正是本 flow 的产出。
+appId: dev.qwitch.app
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "跳过引导|网关总览"
+    timeout: 60000
+# 引导页在深色+大字体下的样子也值得留一张
+- runFlow:
+    when:
+      visible: "跳过引导"
+    commands:
+      - takeScreenshot: screenshots/07-dark-largefont-onboarding
+      - tapOn: "跳过引导"
+- extendedWaitUntil:
+    visible: "网关总览"
+    timeout: 30000
+- assertVisible: "网关总览"
+- takeScreenshot: screenshots/07-dark-largefont-accounts
+# API 页（导航定位同 02：below 网关状态条，避开内容同名文本）
+- tapOn:
+    text: "API"
+    below:
+      text: "网关已关闭|网关运行中"
+- extendedWaitUntil:
+    visible: "API 资产管理"
+    timeout: 15000
+- takeScreenshot: screenshots/07-dark-largefont-api
+# Agent 页
+- tapOn:
+    text: "Agent"
+    below:
+      text: "网关已关闭|网关运行中"
+- extendedWaitUntil:
+    visible: "Agent 接入与号池调度"
+    timeout: 15000
+- takeScreenshot: screenshots/07-dark-largefont-agent
+# 路由页
+- tapOn: "路由"
+- extendedWaitUntil:
+    visible: "网关路由观测与决策链路"
+    timeout: 15000
+- takeScreenshot: screenshots/07-dark-largefont-routing
+# 日志页
+- tapOn: "日志"
+- extendedWaitUntil:
+    visible: "操作审计日志"
+    timeout: 15000
+- takeScreenshot: screenshots/07-dark-largefont-logs
+# 设置页（分区标签在大字体下最容易挤压重叠，重点看这张）
+- tapOn: "设置"
+- extendedWaitUntil:
+    visible: "系统设置与客户端环境"
+    timeout: 15000
+- takeScreenshot: screenshots/07-dark-largefont-settings
+# 回账号页并滚动到秘钥行，看大字体下三件套是否截断
+- tapOn: "账号"
+- extendedWaitUntil:
+    visible: "网关总览"
+    timeout: 15000
+- scrollUntilVisible:
+    element:
+      text: "秘钥"
+    direction: DOWN
+    timeout: 15000
+- takeScreenshot: screenshots/07-dark-largefont-gateway-secret
