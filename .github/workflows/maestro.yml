@@ -32,7 +32,9 @@ env:
   APK_URL: https://muse.ai/files/1491203654077250/1184629904542540/6uredq9y4r42hgy4m2wvlb2r/Qwitch-0.12.0-x86_64-debug-test.apk
   # Maestro CLI 固定版本，避免上游发版悄悄改变 flow 语义；升级时单独改这里并重跑全部 flow。
   MAESTRO_VERSION: "1.39.0"
-  APP_ID: dev.qwitch.appjobs:
+  APP_ID: dev.qwitch.app
+
+jobs:
   maestro:
     name: Maestro (${{ matrix.suite }})
     runs-on: ubuntu-latest
@@ -85,7 +87,8 @@ env:
       - name: Run Maestro flows on emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 34target: google_apis
+          api-level: 34
+          target: google_apis
           arch: x86_64
           profile: pixel_6
           cores: 2
@@ -112,7 +115,8 @@ env:
             maestro-report.xml
             logcat.txt
           if-no-files-found: warn
-          retention-days: 14# artifact 下载需登录；把截图/JUnit/logcat 同步到 results 分支便于公开回收。
+          retention-days: 14
+      # artifact 下载需登录；把截图/JUnit/logcat 同步到 results 分支便于公开回收。
       # 内容仅测试截图（秘钥掩码）与日志尾部，无源码/密钥。两 job 并行推送同一
       # 分支可能冲突，失败重试 3 次，仍失败不掩盖 Maestro 本身结果。
       - name: Publish results to results branch
