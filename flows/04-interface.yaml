@@ -1,0 +1,52 @@
+# 04 接口切换：OpenAI / Anthropic / Responses 三档，本机地址后缀随之变化。
+# 规则来源：MobileGatewayOverview PROTOCOL_SUFFIX ——
+# OpenAI 与 Responses 的 Base URL 带 /v1（Responses 客户端自行拼 /responses），
+# Anthropic 用根地址（其自行拼 /v1/messages）。
+# 断言设计：Anthropic 档用「根地址可见 + /v1 地址不可见」双断言，
+# 这样无论 Maestro 文本匹配是全等还是子串，都能区分两档。
+# 前提：局域网访问保持关闭（默认），页面上只有本机地址带 /v1 后缀，
+# 否则局域网地址会让 assertNotVisible 误报。
+appId: dev.qwitch.app
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "跳过引导|网关总览"
+    timeout: 60000
+- runFlow:
+    when:
+      visible: "跳过引导"
+    commands:
+      - tapOn: "跳过引导"
+- extendedWaitUntil:
+    visible: "网关总览"
+    timeout: 30000
+# 三件套标签齐全
+- assertVisible: "网关地址（本机）"
+- assertVisible: "局域网地址"
+- assertVisible: "局域网访问"
+# 默认档 OpenAI：地址带 /v1
+- tapOn: "OpenAI"
+- assertVisible: "http://127\\.0\\.0\\.1:8187/v1"
+- takeScreenshot: screenshots/04-interface-openai
+# Anthropic 档：根地址，无 /v1
+- tapOn: "Anthropic"
+- assertVisible: "http://127\\.0\\.0\\.1:8187"
+- assertNotVisible: "http://127\\.0\\.0\\.1:8187/v1"
+- takeScreenshot: screenshots/04-interface-anthropic
+# Responses 档：地址带 /v1
+- tapOn: "Responses"
+- assertVisible: "http://127\\.0\\.0\\.1:8187/v1"
+- takeScreenshot: screenshots/04-interface-responses
+# 切回 OpenAI，确认可逆
+- tapOn: "OpenAI"
+- assertVisible: "http://127\\.0\\.0\\.1:8187/v1"
+# 秘钥行在卡片下半部，滚动确认标签与掩码行存在（不断言秘钥值本身）
+- scrollUntilVisible:
+    element:
+      text: "秘钥"
+    direction: DOWN
+    timeout: 15000
+- assertVisible: "秘钥"
+- assertVisible: "不绑定客户端，填到任意客户端即可；请求路由到全部启用号池"
+- takeScreenshot: screenshots/04-interface-secret-row
