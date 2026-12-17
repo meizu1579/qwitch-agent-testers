@@ -1,0 +1,77 @@
+# 06 导入假 Token：打开导入弹窗 → 空提交应被本地校验拦下 →
+# 填明显假 token 提交 → 应报错且弹窗保留、应用不崩溃。
+# 绝不使用真实凭据；假值 fake-token-for-test-000 不对应任何账号。
+# 文案来源：dashboard.importShort「导入」/ import.titleNew「添加 / 导入账号」/
+# import.methodOauth「内置授权」/ import.methodPaste「凭据粘贴」/
+# import.methodLocal「本机导入」+ methodLocalMobileDesc「手机上不可用：…」/
+# import.credLabel「Token 或 JSON 凭据内容」/ import.pasteFromClipboard「从剪贴板粘贴」/
+# import.submitImport「确认导入」/ import.invalidToken「请粘贴有效的 Token 或 JSON 凭据」/
+# toast.accountImportFailed「导入失败：…」/ common.cancel「取消」。
+# 脆弱点：
+# - 默认工具/默认导入方式随插件启用状态变化；这里显式点「凭据粘贴」，
+#   若默认工具不支持粘贴，该项会被禁用，flow 会在此失败（属真实可用性问题）。
+# - 输入框无独立无障碍标签，靠点 label「Token 或 JSON 凭据内容」聚焦
+#   （label htmlFor 指向 textarea）；若 WebView 不转发焦点，兜底是点
+#   label 下方约 60px 处坐标。
+# - 假 token 提交可能触发对上游的真实网络校验，报错耗时不定，等待放宽到 30 秒；
+#   若某工具把任意 token 都当有效导入（弹窗关闭），本 flow 会失败——那是发现，不是误报。
+appId: dev.qwitch.app
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "跳过引导|网关总览"
+    timeout: 60000
+- runFlow:
+    when:
+      visible: "跳过引导"
+    commands:
+      - tapOn: "跳过引导"
+- extendedWaitUntil:
+    visible: "网关总览"
+    timeout: 30000
+# 打开导入弹窗（按钮文案「导入」，aria-label「导入账号」，二者任一命中）
+- tapOn: "导入账号|导入"
+- extendedWaitUntil:
+    visible: "添加 / 导入账号"
+    timeout: 15000
+- takeScreenshot: screenshots/06-import-dialog
+# 三种导入方式与移动端说明都在；本机导入在手机上应明确标不可用
+- assertVisible: "内置授权"
+- assertVisible: "凭据粘贴"
+- assertVisible: "本机导入"
+- assertVisible: "手机上不可用：无桌面客户端会话可读"
+# 切到凭据粘贴
+- tapOn: "凭据粘贴"
+- scrollUntilVisible:
+    element:
+      text: "Token 或 JSON 凭据内容"
+    direction: DOWN
+    timeout: 15000
+- assertVisible: "从剪贴板粘贴"
+- takeScreenshot: screenshots/06-import-paste-form
+# 空提交：本地校验应拦下并提示
+- tapOn: "确认导入"
+- extendedWaitUntil:
+    visible: "请粘贴有效的 Token 或 JSON 凭据"
+    timeout: 10000
+- takeScreenshot: screenshots/06-import-empty-rejected
+# 填假 token 再提交
+- tapOn: "Token 或 JSON 凭据内容"
+- inputText: "fake-token-for-test-000"
+- hideKeyboard
+- takeScreenshot: screenshots/06-import-fake-filled
+- tapOn: "确认导入"
+# 期望：报错 toast（导入失败：… 或再次提示无效凭据），且弹窗仍在、未崩溃
+- extendedWaitUntil:
+    visible: "导入失败.*|请粘贴有效的 Token 或 JSON 凭据"
+    timeout: 30000
+- assertVisible: "添加 / 导入账号"
+- takeScreenshot: screenshots/06-import-fake-rejected
+# 取消关闭弹窗，回到主界面
+- tapOn: "取消"
+- extendedWaitUntil:
+    visible: "网关总览"
+    timeout: 15000
+- assertNotVisible: "添加 / 导入账号"
+- takeScreenshot: screenshots/06-import-back-to-main
