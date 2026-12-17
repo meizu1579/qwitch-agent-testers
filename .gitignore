@@ -1,0 +1,5 @@
+*.apk
+screenshots/
+maestro-debug/
+maestro-report.xml
+logcat.txt
