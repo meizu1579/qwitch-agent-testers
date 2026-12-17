@@ -1,0 +1,36 @@
+# 01 首启：clearState 后应先出现首次引导向导，跳过后进入主界面（账号页）。
+# 文案来源：前端 i18n zh-CN（onboarding.welcomeTitle / onboarding.skip /
+# dashboard.gatewayOverviewTitle / dashboard.gatewayStopped / dashboard.emptyAllTitle）。
+appId: dev.qwitch.app
+---
+- launchApp:
+    clearState: true
+# Tauri WebView 冷启动 + 本地库初始化较慢，给足等待；先等引导或主界面任一出现
+- extendedWaitUntil:
+    visible: "跳过引导|网关总览"
+    timeout: 60000
+# 首启断言：引导向导标题与「跳过引导」入口都在
+- assertVisible: "把散落的 AI 订阅，接进一个本机工作台"
+- assertVisible: "跳过引导"
+- takeScreenshot: screenshots/01-launch-onboarding
+- tapOn: "跳过引导"
+- extendedWaitUntil:
+    visible: "网关总览"
+    timeout: 30000
+- waitForAnimationToEnd
+# 主界面断言：网关总览卡 + 默认关闭状态 + 底部六页导航标签
+- assertVisible: "网关总览"
+- assertVisible: "网关已关闭"
+- assertVisible: "账号"
+- assertVisible: "路由"
+- assertVisible: "日志"
+- assertVisible: "设置"
+- takeScreenshot: screenshots/01-launch-main
+# 空状态（无账号）在网关卡下方，需要滚动才可见
+- scrollUntilVisible:
+    element:
+      text: "尚未导入任何 AI 工具账号"
+    direction: DOWN
+    timeout: 15000
+- assertVisible: "尚未导入任何 AI 工具账号"
+- takeScreenshot: screenshots/01-launch-empty-state
