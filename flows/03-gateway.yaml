@@ -11,9 +11,20 @@ appId: dev.qwitch.app
 ---
 - launchApp:
     clearState: true
+# 语言兼容：模拟器 en_US 首启为英文引导页，per-app locale 对 WebView i18n 无效；
+# 先双语等待，英文界面则点语言切换「简」切中文，后续中文断言不变（比全双语断言更稳）。
 - extendedWaitUntil:
-    visible: "跳过引导|网关总览"
+    visible: "Skip setup|跳过引导|网关总览"
     timeout: 60000
+- takeScreenshot: screenshots/03-gateway-first-screen
+- runFlow:
+    when:
+      visible: "Skip setup"
+    commands:
+      - tapOn: "简"
+      - extendedWaitUntil:
+          visible: "跳过引导"
+          timeout: 15000
 - runFlow:
     when:
       visible: "跳过引导"
