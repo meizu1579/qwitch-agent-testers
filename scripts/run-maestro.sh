@@ -4,7 +4,7 @@
 # 本地连着模拟器/真机时也可直接跑：bash scripts/run-maestro.sh normal
 #
 # suite:
-#   normal         flows 01-06 + 08（浅色、默认字号）
+#   normal         flows 01-06 + 08 + 09（浅色、默认字号）
 #   dark-largefont flow 07（预设系统深色 + font_scale 1.3 后截图各页）
 set -u
 
@@ -65,6 +65,7 @@ case "$SUITE" in
       flows/05-copy.yaml
       flows/06-import-fake-token.yaml
       flows/08-back.yaml
+      flows/09-settings-backup-update.yaml
     )
     ;;
   dark-largefont)
@@ -77,10 +78,25 @@ case "$SUITE" in
 esac
 
 echo "== Running Maestro suite '$SUITE': ${FLOWS[*]} =="
-# 网关监听模拟器自身的 127.0.0.1:8187；runner 主机 curl 不到模拟器 loopback，
-# 所以网关启停只做 UI 状态断言，不在主机侧探活。
-maestro test --format junit --output maestro-report.xml "${FLOWS[@]}"
-RC=$?
+# 单 flow 隔离：每条 flow 独立 maestro 进程 + 240s 硬超时。
+# Run #7 教训：单进程连跑时 driver 在跳过引导后失联，后续 flow 全
+# Unable to clear state 并拖满 job 45 分钟。隔离后单条死亡只丢一条，
+# 下一条以新 driver 继续；JUnit 分文件保存并汇总退出码。
+RC=0
+: > maestro-summary.txt
+for flow in "${FLOWS[@]}"; do
+  name="$(basename "$flow" .yaml)"
+  echo "== Flow $name =="
+  timeout 240 maestro test --format junit --output "maestro-report-$name.xml" "$flow"
+  frc=$?
+  echo "$name rc=$frc" >> maestro-summary.txt
+  if [ "$frc" -ne 0 ]; then RC=1; fi
+  # driver 失联后给模拟器喘息并清掉残留 driver 进程
+  adb shell am force-stop "$APP_ID" || true
+  sleep 2
+done
+cp "maestro-report-$(basename "${FLOWS[0]}" .yaml).xml" maestro-report.xml 2>/dev/null || true
+cat maestro-summary.txt
 
 echo "== Collecting debug output (maestro exit code: $RC) =="
 # Maestro 的逐步截图/层级快照默认落在 ~/.maestro/tests/<时间戳>/
