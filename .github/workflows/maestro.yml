@@ -29,7 +29,7 @@ env:
   # 本仓库 Release 的 test-apk tag 后改回 Release 资产 URL，或 dispatch 时用
   # apk_url 输入覆盖。APK sha256=870f537efbd9ba9de9beb60eac33511ea3081a8b70aece72fde1eecf2afe9d3d
   # 不要把签名密钥/真实 token 放进仓库。
-  APK_URL: https://muse.ai/files/1491203654077250/2618124285344710/bnhxp9qu7vxmgqtbvgpc174y/Qwitch-0.12.0-x86_64-debug-test.apk
+  APK_URL: https://muse.ai/files/1491203654077250/1914192083097903/4z0votcuvlg8ijpy2zs6haam/Qwitch-0.12.0-x86_64-debug-test.apk
   # Maestro CLI 固定版本，避免上游发版悄悄改变 flow 语义；升级时单独改这里并重跑全部 flow。
   MAESTRO_VERSION: "1.39.0"
   APP_ID: dev.qwitch.app
