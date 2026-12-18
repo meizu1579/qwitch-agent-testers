@@ -12,7 +12,8 @@ SUITE="${1:-normal}"
 APP_ID="${APP_ID:-dev.qwitch.app}"
 APK_PATH="${APK_PATH:-app.apk}"
 
-mkdir -p screenshots maestro-debug
+RESULTS_DIR="${RESULTS_DIR:-results/$SUITE}"
+mkdir -p screenshots maestro-debug "$RESULTS_DIR/screenshots" "$RESULTS_DIR/maestro-debug"
 
 # --- Run #10 教训：driver 挂死后 timeout 240 杀不掉、后续 flow 连接阶段全挂；
 # dark job 还撞 Pixel Launcher ANR。以下三件套：等 launcher 就绪、关 ANR、
@@ -44,12 +45,45 @@ dismiss_anr() {
   fi
 }
 cleanup_driver() {
-  # 强杀 host 侧 maestro/java 残留 + 设备侧 driver 包，重启 uiautomator 通道
-  pkill -9 -f "maestro" 2>/dev/null || true
+  # 强杀 host 侧 maestro/java 残留 + 设备侧 driver 包，重启 uiautomator 通道。
+  # 禁用 pkill -f maestro：会匹配本脚本自身（bash scripts/run-maestro.sh）
+  # 及父 shell，导致自杀。只杀 cmdline 精确为 maestro CLI/java driver 的进程，
+  # 并排除自身 $$ 与全部祖先进程。
+  local pid cmd anc skip
+  for pid in $(pgrep -f 'maestro' 2>/dev/null); do
+    skip=0
+    anc="$$"
+    while [ -n "$anc" ] && [ "$anc" -gt 1 ] 2>/dev/null; do
+      [ "$pid" = "$anc" ] && { skip=1; break; }
+      anc=$(ps -o ppid= -p "$anc" 2>/dev/null | tr -d ' ')
+    done
+    [ "$skip" = 1 ] && continue
+    cmd=$(cat "/proc/$pid/cmdline" 2>/dev/null | tr '\0' ' ')
+    case "$cmd" in
+      *run-maestro.sh*) continue ;;
+      *java*maestro*|*maestro-cli*|*/maestro\ test\ *|*maestro\ test\ --*)
+        echo "== Killing residual maestro process $pid: $cmd =="
+        kill -9 "$pid" 2>/dev/null || true
+        ;;
+    esac
+  done
   adb shell am force-stop dev.mobile.maestro 2>/dev/null || true
   adb shell am force-stop dev.mobile.maestro.test 2>/dev/null || true
   adb shell am force-stop "$APP_ID" 2>/dev/null || true
   adb shell cmd appops set dev.mobile.maestro RUN_IN_BACKGROUND allow 2>/dev/null || true
+}
+sync_results() {
+  # 每条 flow 后即时同步 JUnit/截图/debug/summary 到 results 目录，
+  # 后续 flow 挂死或 job 被取消时已完成部分不丢。
+  mkdir -p "$RESULTS_DIR/screenshots" "$RESULTS_DIR/maestro-debug"
+  cp maestro-report-*.xml maestro-summary.txt "$RESULTS_DIR/" 2>/dev/null || true
+  cp -r screenshots/. "$RESULTS_DIR/screenshots/" 2>/dev/null || true
+  if [ -d "$HOME/.maestro/tests" ]; then
+    cp -r "$HOME/.maestro/tests/." maestro-debug/ 2>/dev/null || true
+    cp -r "$HOME/.maestro/tests/." "$RESULTS_DIR/maestro-debug/" 2>/dev/null || true
+  fi
+  adb logcat -d -t 3000 > "$RESULTS_DIR/logcat.txt" 2>/dev/null || true
+  cp "$RESULTS_DIR/logcat.txt" logcat.txt 2>/dev/null || true
 }
 
 echo "== Waiting for device =="
@@ -132,6 +166,9 @@ for flow in "${FLOWS[@]}"; do
   frc=$?
   echo "$name rc=$frc" >> maestro-summary.txt
   if [ "$frc" -ne 0 ]; then RC=1; fi
+  # 即时同步本条结果（在 cleanup 之前），防后续挂死丢已完成 flow 的证据
+  cp "maestro-report-$name.xml" maestro-report.xml 2>/dev/null || true
+  sync_results
   # driver 失联后强杀残留（host java + 设备 driver 包）并关可能出现的 ANR，
   # 下一条 flow 以全新 driver 连接（Run #10：不清理则连接阶段全挂死）
   cleanup_driver
@@ -149,6 +186,7 @@ fi
 adb shell dumpsys activity top > maestro-debug/activity-top.txt 2>/dev/null || true
 # logcat 尾部：崩溃/WebView 报错现场
 adb logcat -d -t 3000 > logcat.txt 2>/dev/null || true
-ls -la screenshots/ maestro-debug/ 2>/dev/null || true
+sync_results
+ls -la screenshots/ maestro-debug/ "$RESULTS_DIR/" 2>/dev/null || true
 
 exit "$RC"
