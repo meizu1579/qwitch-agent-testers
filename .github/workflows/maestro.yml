@@ -1,9 +1,12 @@
+# Qwitch Android Maestro UI 测试
+# 只测已发布的测试 APK（Release 资产），本仓库不含 Qwitch 源码与任何密钥。
 name: Maestro Android UI Tests
+
 on:
   workflow_dispatch:
     inputs:
       apk_url:
-        description: "APK URL"
+        description: "APK 下载地址（留空则用 env.APK_URL 的占位地址）"
         required: false
         type: string
         default: ""
@@ -13,15 +16,24 @@ on:
       - "flows/**"
       - "scripts/**"
       - ".github/workflows/maestro.yml"
+
 permissions:
   contents: write
+
 concurrency:
   group: maestro-${{ github.ref }}
   cancel-in-progress: true
+
 env:
-  APK_URL: https://muse.ai/files/1491203654077250/1184629904542540/6uredq9y4r42hgy4m2wvlb2r/Qwitch-0.12.0-x86_64-debug-test.apk
+  # 测试 APK 临时公开下载地址（2026-12-20T01:36Z 过期）；长期方案是上传到
+  # 本仓库 Release 的 test-apk tag 后改回 Release 资产 URL，或 dispatch 时用
+  # apk_url 输入覆盖。APK sha256=870f537efbd9ba9de9beb60eac33511ea3081a8b70aece72fde1eecf2afe9d3d
+  # 不要把签名密钥/真实 token 放进仓库。
+  APK_URL: https://muse.ai/files/1491203654077250/2618124285344710/bnhxp9qu7vxmgqtbvgpc174y/Qwitch-0.12.0-x86_64-debug-test.apk
+  # Maestro CLI 固定版本，避免上游发版悄悄改变 flow 语义；升级时单独改这里并重跑全部 flow。
   MAESTRO_VERSION: "1.39.0"
   APP_ID: dev.qwitch.app
+
 jobs:
   maestro:
     name: Maestro (${{ matrix.suite }})
@@ -31,37 +43,48 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          # 常规套件：01-06 + 08（07 需要预设深色+大字体，单独一个 job，
+          # 避免改完系统设置再还原时污染后续 flow 的截图基线）
           - suite: normal
           - suite: dark-largefont
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
       - name: Download test APK
         env:
           INPUT_APK_URL: ${{ inputs.apk_url }}
         run: |
           set -euo pipefail
           URL="${INPUT_APK_URL:-$APK_URL}"
+          echo "Downloading APK from: $URL"
           curl -fL --retry 3 --retry-delay 5 -o app.apk "$URL"
           ls -lh app.apk
+          file app.apk
           sha256sum app.apk
-      - name: Set up Java 17
+
+      - name: Set up Java 17 (Maestro CLI runtime)
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: "17"
-      - name: Install Maestro CLI
+
+      - name: Install Maestro CLI (pinned)
         run: |
           set -euo pipefail
           curl -Ls "https://get.maestro.mobile.dev" | MAESTRO_VERSION="$MAESTRO_VERSION" bash
           echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
           export PATH="$HOME/.maestro/bin:$PATH"
           maestro --version
+
+      # GitHub ubuntu runner 需要手动放开 KVM，否则模拟器极慢甚至起不来
       - name: Enable KVM
         run: |
-          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
+            | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
+
       - name: Run Maestro flows on emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -76,8 +99,13 @@ jobs:
           emulator-options: >-
             -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
             -camera-back none -no-snapshot-save
+          # 注意：该 action 的 script 每行独立执行、变量不跨行保留，
+          # 所以全部逻辑收进仓库脚本，workflow 只传 suite 名。
           script: bash scripts/run-maestro.sh "${{ matrix.suite }}"
-      - name: Upload screenshots and logs
+
+      # 失败也上传：截图 + Maestro debug 输出 + logcat 尾部，是定位 WebView
+      # 文案/布局问题的唯一现场。截图里只有掩码秘钥（flow 不截图已显示的秘钥）。
+      - name: Upload screenshots, debug output and logcat
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -89,6 +117,10 @@ jobs:
             logcat.txt
           if-no-files-found: warn
           retention-days: 14
+
+      # artifact 下载需登录；把截图/JUnit/logcat 同步到 results 分支便于公开回收。
+      # 内容仅测试截图（秘钥掩码）与日志尾部，无源码/密钥。两 job 并行推送同一
+      # 分支可能冲突，失败重试 3 次，仍失败不掩盖 Maestro 本身结果。
       - name: Publish results to results branch
         if: always()
         env:
@@ -109,7 +141,7 @@ jobs:
             mkdir -p "$DEST"
             cp -r screenshots maestro-debug "$DEST/" 2>/dev/null || true
             cp maestro-report.xml logcat.txt "$DEST/" 2>/dev/null || true
-            echo "suite=$SUITE run=${{ github.run_id }}" > "$DEST/meta.txt"
+            echo "suite=$SUITE run=${{ github.run_id }} attempt=${{ github.run_attempt }} sha=${{ github.sha }}" > "$DEST/meta.txt"
             cd /tmp/results-wt
             git add -A
             git commit -m "Maestro results run ${{ github.run_id }} $SUITE" || exit 0
