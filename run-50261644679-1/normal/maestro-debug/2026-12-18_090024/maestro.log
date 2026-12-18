@@ -1,0 +1,737 @@
+09:00:24.171 [ INFO] MAESTRO.logSystemInfo: ---- System Info ----
+09:00:24.173 [ INFO] MAESTRO.logSystemInfo: Maestro Version: 1.39.0
+09:00:24.174 [ INFO] MAESTRO.logSystemInfo: CI: github
+09:00:24.174 [ INFO] MAESTRO.logSystemInfo: OS Name: Linux
+09:00:24.175 [ INFO] MAESTRO.logSystemInfo: OS Version: 7.0.0-1024-azure
+09:00:24.175 [ INFO] MAESTRO.logSystemInfo: Architecture: amd64
+09:00:24.175 [ INFO] MAESTRO.logSystemInfo: Java Version: 17
+09:00:24.184 [ INFO] MAESTRO.logSystemInfo: Xcode Version: null
+09:00:24.189 [ INFO] MAESTRO.logSystemInfo: Flutter Version: Undefined
+09:00:24.193 [ INFO] MAESTRO.logSystemInfo: Flutter Channel: Undefined
+09:00:24.194 [ INFO] MAESTRO.logSystemInfo: ---------------------
+09:00:25.238 [ INFO] maestro.orchestra.workspace.WorkspaceExecutionPlanner.plan: Created execution plan: ExecutionPlan(flowsToRun=[/home/runner/work/qwitch-agent-testers/qwitch-agent-testers/flows/01-launch.yaml, /home/runner/work/qwitch-agent-testers/qwitch-agent-testers/flows/02-nav.yaml, /home/runner/work/qwitch-agent-testers/qwitch-agent-testers/flows/03-gateway.yaml, /home/runner/work/qwitch-agent-testers/qwitch-agent-testers/flows/04-interface.yaml, /home/runner/work/qwitch-agent-testers/qwitch-agent-testers/flows/05-copy.yaml, /home/runner/work/qwitch-agent-testers/qwitch-agent-testers/flows/06-import-fake-token.yaml, /home/runner/work/qwitch-agent-testers/qwitch-agent-testers/flows/08-back.yaml], sequence=FlowSequence(flows=[], continueOnFailure=null))
+09:00:25.299 [ INFO] maestro.cli.command.TestCommand.runShardSuite: [shard 1] Selected device emulator-5554 using port 7001
+09:00:25.383 [DEBUG] io.netty.util.internal.logging.InternalLoggerFactory.useSlf4JLoggerFactory: Using SLF4J as the default logging framework
+09:00:25.386 [DEBUG] io.netty.util.internal.PlatformDependent0.explicitNoUnsafeCause0: -Dio.netty.noUnsafe: false
+09:00:25.386 [DEBUG] io.netty.util.internal.PlatformDependent0.javaVersion0: Java version: 17
+09:00:25.388 [DEBUG] io.netty.util.internal.PlatformDependent0.<clinit>: sun.misc.Unsafe.theUnsafe: available
+09:00:25.388 [DEBUG] io.netty.util.internal.PlatformDependent0.<clinit>: sun.misc.Unsafe.copyMemory: available
+09:00:25.389 [DEBUG] io.netty.util.internal.PlatformDependent0.<clinit>: sun.misc.Unsafe.storeFence: available
+09:00:25.389 [DEBUG] io.netty.util.internal.PlatformDependent0.<clinit>: java.nio.Buffer.address: available
+09:00:25.390 [DEBUG] io.netty.util.internal.PlatformDependent0.<clinit>: direct buffer constructor: unavailable
+java.lang.UnsupportedOperationException: Reflective setAccessible(true) disabled
+	at io.netty.util.internal.ReflectionUtil.trySetAccessible(ReflectionUtil.java:31)
+	at io.netty.util.internal.PlatformDependent0$5.run(PlatformDependent0.java:289)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:318)
+	at io.netty.util.internal.PlatformDependent0.<clinit>(PlatformDependent0.java:282)
+	at io.netty.util.internal.PlatformDependent.isAndroid(PlatformDependent.java:333)
+	at io.netty.util.internal.PlatformDependent.<clinit>(PlatformDependent.java:88)
+	at io.netty.util.AsciiString.<init>(AsciiString.java:225)
+	at io.netty.util.AsciiString.<init>(AsciiString.java:212)
+	at io.netty.util.AsciiString.cached(AsciiString.java:1403)
+	at io.netty.util.AsciiString.<clinit>(AsciiString.java:48)
+	at io.grpc.netty.Utils.<clinit>(Utils.java:78)
+	at io.grpc.netty.UdsNettyChannelProvider.isAvailable(UdsNettyChannelProvider.java:34)
+	at io.grpc.ManagedChannelRegistry$ManagedChannelPriorityAccessor.isAvailable(ManagedChannelRegistry.java:211)
+	at io.grpc.ManagedChannelRegistry$ManagedChannelPriorityAccessor.isAvailable(ManagedChannelRegistry.java:207)
+	at io.grpc.ServiceProviders.loadAll(ServiceProviders.java:68)
+	at io.grpc.ManagedChannelRegistry.getDefaultRegistry(ManagedChannelRegistry.java:101)
+	at io.grpc.ManagedChannelProvider.provider(ManagedChannelProvider.java:43)
+	at io.grpc.ManagedChannelBuilder.forAddress(ManagedChannelBuilder.java:39)
+	at maestro.drivers.AndroidDriver.<init>(AndroidDriver.kt:67)
+	at maestro.cli.session.MaestroSessionManager.createAndroid(MaestroSessionManager.kt:258)
+	at maestro.cli.session.MaestroSessionManager.createMaestro(MaestroSessionManager.kt:153)
+	at maestro.cli.session.MaestroSessionManager.newSession(MaestroSessionManager.kt:84)
+	at maestro.cli.session.MaestroSessionManager.newSession$default(MaestroSessionManager.kt:52)
+	at maestro.cli.command.TestCommand.runShardSuite(TestCommand.kt:297)
+	at maestro.cli.command.TestCommand.access$runShardSuite(TestCommand.kt:63)
+	at maestro.cli.command.TestCommand$handleSessions$1$results$1$1.invokeSuspend(TestCommand.kt:265)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:104)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:111)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:99)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:585)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:802)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:706)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:693)
+09:00:25.391 [DEBUG] io.netty.util.internal.PlatformDependent0.<clinit>: java.nio.Bits.unaligned: available, true
+09:00:25.392 [DEBUG] io.netty.util.internal.PlatformDependent0.<clinit>: jdk.internal.misc.Unsafe.allocateUninitializedArray(int): unavailable
+java.lang.IllegalAccessException: class io.netty.util.internal.PlatformDependent0$7 cannot access class jdk.internal.misc.Unsafe (in module java.base) because module java.base does not export jdk.internal.misc to unnamed module @7137feef
+	at java.base/jdk.internal.reflect.Reflection.newIllegalAccessException(Reflection.java:392)
+	at java.base/java.lang.reflect.AccessibleObject.checkAccess(AccessibleObject.java:674)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:561)
+	at io.netty.util.internal.PlatformDependent0$7.run(PlatformDependent0.java:411)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:318)
+	at io.netty.util.internal.PlatformDependent0.<clinit>(PlatformDependent0.java:402)
+	at io.netty.util.internal.PlatformDependent.isAndroid(PlatformDependent.java:333)
+	at io.netty.util.internal.PlatformDependent.<clinit>(PlatformDependent.java:88)
+	at io.netty.util.AsciiString.<init>(AsciiString.java:225)
+	at io.netty.util.AsciiString.<init>(AsciiString.java:212)
+	at io.netty.util.AsciiString.cached(AsciiString.java:1403)
+	at io.netty.util.AsciiString.<clinit>(AsciiString.java:48)
+	at io.grpc.netty.Utils.<clinit>(Utils.java:78)
+	at io.grpc.netty.UdsNettyChannelProvider.isAvailable(UdsNettyChannelProvider.java:34)
+	at io.grpc.ManagedChannelRegistry$ManagedChannelPriorityAccessor.isAvailable(ManagedChannelRegistry.java:211)
+	at io.grpc.ManagedChannelRegistry$ManagedChannelPriorityAccessor.isAvailable(ManagedChannelRegistry.java:207)
+	at io.grpc.ServiceProviders.loadAll(ServiceProviders.java:68)
+	at io.grpc.ManagedChannelRegistry.getDefaultRegistry(ManagedChannelRegistry.java:101)
+	at io.grpc.ManagedChannelProvider.provider(ManagedChannelProvider.java:43)
+	at io.grpc.ManagedChannelBuilder.forAddress(ManagedChannelBuilder.java:39)
+	at maestro.drivers.AndroidDriver.<init>(AndroidDriver.kt:67)
+	at maestro.cli.session.MaestroSessionManager.createAndroid(MaestroSessionManager.kt:258)
+	at maestro.cli.session.MaestroSessionManager.createMaestro(MaestroSessionManager.kt:153)
+	at maestro.cli.session.MaestroSessionManager.newSession(MaestroSessionManager.kt:84)
+	at maestro.cli.session.MaestroSessionManager.newSession$default(MaestroSessionManager.kt:52)
+	at maestro.cli.command.TestCommand.runShardSuite(TestCommand.kt:297)
+	at maestro.cli.command.TestCommand.access$runShardSuite(TestCommand.kt:63)
+	at maestro.cli.command.TestCommand$handleSessions$1$results$1$1.invokeSuspend(TestCommand.kt:265)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:104)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:111)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:99)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:585)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:802)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:706)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:693)
+09:00:25.395 [DEBUG] io.netty.util.internal.PlatformDependent0.<clinit>: java.nio.DirectByteBuffer.<init>(long, {int,long}): unavailable
+09:00:25.395 [DEBUG] io.netty.util.internal.PlatformDependent.unsafeUnavailabilityCause0: sun.misc.Unsafe: available
+09:00:25.418 [DEBUG] io.netty.util.internal.PlatformDependent.estimateMaxDirectMemory: maxDirectMemory: 4190109696 bytes (maybe)
+09:00:25.419 [DEBUG] io.netty.util.internal.PlatformDependent.tmpdir0: -Dio.netty.tmpdir: /tmp (java.io.tmpdir)
+09:00:25.419 [DEBUG] io.netty.util.internal.PlatformDependent.bitMode0: -Dio.netty.bitMode: 64 (sun.arch.data.model)
+09:00:25.419 [DEBUG] io.netty.util.internal.PlatformDependent.<clinit>: -Dio.netty.maxDirectMemory: -1 bytes
+09:00:25.420 [DEBUG] io.netty.util.internal.PlatformDependent.<clinit>: -Dio.netty.uninitializedArrayAllocationThreshold: -1
+09:00:25.421 [DEBUG] io.netty.util.internal.CleanerJava9.<clinit>: java.nio.ByteBuffer.cleaner(): available
+09:00:25.421 [DEBUG] io.netty.util.internal.PlatformDependent.<clinit>: -Dio.netty.noPreferDirect: false
+09:00:25.452 [DEBUG] io.netty.util.internal.NativeLibraryLoader.<clinit>: -Dio.netty.native.workdir: /tmp (io.netty.tmpdir)
+09:00:25.453 [DEBUG] io.netty.util.internal.NativeLibraryLoader.<clinit>: -Dio.netty.native.deleteLibAfterLoading: true
+09:00:25.453 [DEBUG] io.netty.util.internal.NativeLibraryLoader.<clinit>: -Dio.netty.native.tryPatchShadedId: true
+09:00:25.453 [DEBUG] io.netty.util.internal.NativeLibraryLoader.<clinit>: -Dio.netty.native.detectNativeLibraryDuplicates: true
+09:00:25.459 [DEBUG] io.netty.util.internal.NativeLibraryLoader.loadLibrary: Successfully loaded the library /tmp/libnetty_transport_native_epoll_x86_6414694758644545327689.so
+09:00:25.462 [DEBUG] io.netty.util.NetUtil.<clinit>: -Djava.net.preferIPv4Stack: false
+09:00:25.462 [DEBUG] io.netty.util.NetUtil.<clinit>: -Djava.net.preferIPv6Addresses: false
+09:00:25.464 [DEBUG] io.netty.util.NetUtilInitializations.determineLoopback: Loopback interface: lo (lo, 0:0:0:0:0:0:0:1%lo)
+09:00:25.464 [DEBUG] io.netty.util.NetUtil.run: /proc/sys/net/core/somaxconn: 4096
+09:00:25.482 [DEBUG] io.netty.channel.MultithreadEventLoopGroup.<clinit>: -Dio.netty.eventLoopThreads: 8
+09:00:25.540 [DEBUG] io.netty.util.concurrent.GlobalEventExecutor.<clinit>: -Dio.netty.globalEventExecutor.quietPeriodSeconds: 1
+09:00:25.543 [DEBUG] io.netty.util.internal.InternalThreadLocalMap.<clinit>: -Dio.netty.threadLocalMap.stringBuilder.initialSize: 1024
+09:00:25.543 [DEBUG] io.netty.util.internal.InternalThreadLocalMap.<clinit>: -Dio.netty.threadLocalMap.stringBuilder.maxSize: 4096
+09:00:25.552 [DEBUG] io.netty.util.internal.PlatformDependent.<clinit>: org.jctools-core.MpscChunkedArrayQueue: available
+09:00:34.483 [ INFO] maestro.Maestro.invoke: Getting device info
+09:00:34.584 [DEBUG] io.netty.util.ResourceLeakDetector.<clinit>: -Dio.netty.leakDetection.level: simple
+09:00:34.585 [DEBUG] io.netty.util.ResourceLeakDetector.<clinit>: -Dio.netty.leakDetection.targetRecords: 4
+09:00:34.590 [DEBUG] io.netty.buffer.AbstractByteBuf.<clinit>: -Dio.netty.buffer.checkAccessible: true
+09:00:34.590 [DEBUG] io.netty.buffer.AbstractByteBuf.<clinit>: -Dio.netty.buffer.checkBounds: true
+09:00:34.591 [DEBUG] io.netty.util.ResourceLeakDetectorFactory.newResourceLeakDetector: Loaded default ResourceLeakDetector: io.netty.util.ResourceLeakDetector@353e28b8
+09:00:34.625 [DEBUG] io.netty.buffer.PooledByteBufAllocator.<clinit>: -Dio.netty.allocator.numHeapArenas: 8
+09:00:34.625 [DEBUG] io.netty.buffer.PooledByteBufAllocator.<clinit>: -Dio.netty.allocator.numDirectArenas: 8
+09:00:34.625 [DEBUG] io.netty.buffer.PooledByteBufAllocator.<clinit>: -Dio.netty.allocator.pageSize: 8192
+09:00:34.625 [DEBUG] io.netty.buffer.PooledByteBufAllocator.<clinit>: -Dio.netty.allocator.maxOrder: 9
+09:00:34.625 [DEBUG] io.netty.buffer.PooledByteBufAllocator.<clinit>: -Dio.netty.allocator.chunkSize: 4194304
+09:00:34.626 [DEBUG] io.netty.buffer.PooledByteBufAllocator.<clinit>: -Dio.netty.allocator.smallCacheSize: 256
+09:00:34.626 [DEBUG] io.netty.buffer.PooledByteBufAllocator.<clinit>: -Dio.netty.allocator.normalCacheSize: 64
+09:00:34.626 [DEBUG] io.netty.buffer.PooledByteBufAllocator.<clinit>: -Dio.netty.allocator.maxCachedBufferCapacity: 32768
+09:00:34.626 [DEBUG] io.netty.buffer.PooledByteBufAllocator.<clinit>: -Dio.netty.allocator.cacheTrimInterval: 8192
+09:00:34.626 [DEBUG] io.netty.buffer.PooledByteBufAllocator.<clinit>: -Dio.netty.allocator.cacheTrimIntervalMillis: 0
+09:00:34.626 [DEBUG] io.netty.buffer.PooledByteBufAllocator.<clinit>: -Dio.netty.allocator.useCacheForAllThreads: false
+09:00:34.626 [DEBUG] io.netty.buffer.PooledByteBufAllocator.<clinit>: -Dio.netty.allocator.maxCachedByteBuffersPerChunk: 1023
+09:00:34.641 [DEBUG] io.netty.channel.DefaultChannelId.<clinit>: -Dio.netty.processId: 2999 (auto-detected)
+09:00:34.645 [DEBUG] io.netty.channel.DefaultChannelId.<clinit>: -Dio.netty.machineId: 7c:1e:52:ff:fe:d6:6c:79 (auto-detected)
+09:00:34.667 [DEBUG] io.netty.buffer.ByteBufUtil.<clinit>: -Dio.netty.allocator.type: pooled
+09:00:34.667 [DEBUG] io.netty.buffer.ByteBufUtil.<clinit>: -Dio.netty.threadLocalDirectBufferSize: 0
+09:00:34.668 [DEBUG] io.netty.buffer.ByteBufUtil.<clinit>: -Dio.netty.maxThreadLocalCharBufferSize: 16384
+09:00:34.675 [DEBUG] io.netty.util.Recycler.<clinit>: -Dio.netty.recycler.maxCapacityPerThread: 4096
+09:00:34.676 [DEBUG] io.netty.util.Recycler.<clinit>: -Dio.netty.recycler.ratio: 8
+09:00:34.676 [DEBUG] io.netty.util.Recycler.<clinit>: -Dio.netty.recycler.chunkSize: 32
+09:00:34.676 [DEBUG] io.netty.util.Recycler.<clinit>: -Dio.netty.recycler.blocking: false
+09:00:34.676 [DEBUG] io.netty.util.Recycler.<clinit>: -Dio.netty.recycler.batchFastThreadLocalOnly: true
+09:00:34.690 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND SETTINGS: ack=false settings={ENABLE_PUSH=0, MAX_CONCURRENT_STREAMS=0, INITIAL_WINDOW_SIZE=1048576, MAX_HEADER_LIST_SIZE=8192}
+09:00:34.697 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND WINDOW_UPDATE: streamId=0 windowSizeIncrement=983041
+09:00:35.170 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND SETTINGS: ack=false settings={MAX_CONCURRENT_STREAMS=2147483647, INITIAL_WINDOW_SIZE=1048576, MAX_HEADER_LIST_SIZE=8192}
+09:00:35.172 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND SETTINGS: ack=true
+09:00:35.183 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND WINDOW_UPDATE: streamId=0 windowSizeIncrement=983041
+09:00:35.193 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND HEADERS: streamId=3 headers=GrpcHttp2OutboundHeaders[:authority: localhost:7001, :path: /maestro_android.MaestroDriver/deviceInfo, :method: POST, :scheme: http, content-type: application/grpc, te: trailers, user-agent: grpc-java-netty/1.50.2, grpc-accept-encoding: gzip, grpc-timeout: 119303m] streamDependency=0 weight=16 exclusive=false padding=0 endStream=false
+09:00:35.202 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND DATA: streamId=3 padding=0 endStream=true length=5 bytes=0000000000
+09:00:35.264 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND SETTINGS: ack=true
+09:00:35.400 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND PING: ack=false bytes=1234
+09:00:35.400 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND PING: ack=true bytes=1234
+09:00:35.555 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND HEADERS: streamId=3 headers=GrpcHttp2ResponseHeaders[:status: 200, content-type: application/grpc, grpc-encoding: identity, grpc-accept-encoding: gzip] padding=0 endStream=false
+09:00:35.595 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=3 padding=0 endStream=false length=11 bytes=000000000608b80810e012
+09:00:35.596 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND PING: ack=false bytes=1234
+09:00:35.599 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND HEADERS: streamId=3 headers=GrpcHttp2ResponseHeaders[grpc-status: 0] padding=0 endStream=true
+09:00:35.604 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND PING: ack=true bytes=1234
+09:00:35.613 [ INFO] maestro.Maestro.invoke: Got device info: DeviceInfo(platform=ANDROID, widthPixels=1080, heightPixels=2400, widthGrid=1080, heightGrid=2400)
+09:00:35.755 [ INFO] maestro.cli.runner.TestSuiteInteractor.invoke: Apply configuration RUNNING
+09:00:35.757 [ INFO] maestro.cli.runner.TestSuiteInteractor.invoke: Apply configuration COMPLETED
+09:00:35.757 [ INFO] maestro.cli.runner.TestSuiteInteractor.invoke: Launch app "dev.qwitch.app" with clear state RUNNING
+09:00:35.757 [ INFO] maestro.Maestro.clearAppState: Clearing app state dev.qwitch.app
+09:00:36.558 [ INFO] maestro.Maestro.launchApp: Launching app dev.qwitch.app
+09:00:36.812 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND HEADERS: streamId=5 headers=GrpcHttp2OutboundHeaders[:authority: localhost:7001, :path: /maestro_android.MaestroDriver/launchApp, :method: POST, :scheme: http, content-type: application/grpc, te: trailers, user-agent: grpc-java-netty/1.50.2, grpc-accept-encoding: gzip, grpc-timeout: 119992m] streamDependency=0 weight=16 exclusive=false padding=0 endStream=false
+09:00:36.813 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND DATA: streamId=5 padding=0 endStream=true length=21 bytes=00000000100a0e6465762e7177697463682e617070
+09:00:36.818 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND PING: ack=false bytes=1234
+09:00:36.818 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND PING: ack=true bytes=1234
+09:00:37.107 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND HEADERS: streamId=5 headers=GrpcHttp2ResponseHeaders[:status: 200, content-type: application/grpc, grpc-encoding: identity, grpc-accept-encoding: gzip] padding=0 endStream=false
+09:00:37.108 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=5 padding=0 endStream=false length=5 bytes=0000000000
+09:00:37.108 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND PING: ack=false bytes=1234
+09:00:37.109 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND HEADERS: streamId=5 headers=GrpcHttp2ResponseHeaders[grpc-status: 0] padding=0 endStream=true
+09:00:37.112 [ INFO] maestro.cli.runner.TestSuiteInteractor.invoke: Launch app "dev.qwitch.app" with clear state COMPLETED
+09:00:37.112 [ INFO] maestro.cli.runner.TestSuiteInteractor.invoke: Assert that "Skip setup|跳过引导|网关总览" is visible RUNNING
+09:00:37.129 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND HEADERS: streamId=7 headers=GrpcHttp2OutboundHeaders[:authority: localhost:7001, :path: /maestro_android.MaestroDriver/deviceInfo, :method: POST, :scheme: http, content-type: application/grpc, te: trailers, user-agent: grpc-java-netty/1.50.2, grpc-accept-encoding: gzip, grpc-timeout: 119999m] streamDependency=0 weight=16 exclusive=false padding=0 endStream=false
+09:00:37.130 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND DATA: streamId=7 padding=0 endStream=true length=5 bytes=0000000000
+09:00:37.194 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND PING: ack=true bytes=1234
+09:00:37.260 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND PING: ack=false bytes=1234
+09:00:37.260 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND PING: ack=true bytes=1234
+09:00:37.396 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND HEADERS: streamId=7 headers=GrpcHttp2ResponseHeaders[:status: 200, content-type: application/grpc, grpc-encoding: identity, grpc-accept-encoding: gzip] padding=0 endStream=false
+09:00:37.396 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=7 padding=0 endStream=false length=11 bytes=000000000608b80810e012
+09:00:37.396 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND PING: ack=false bytes=1234
+09:00:37.397 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND HEADERS: streamId=7 headers=GrpcHttp2ResponseHeaders[grpc-status: 0] padding=0 endStream=true
+09:00:37.405 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND HEADERS: streamId=9 headers=GrpcHttp2OutboundHeaders[:authority: localhost:7001, :path: /maestro_android.MaestroDriver/viewHierarchy, :method: POST, :scheme: http, content-type: application/grpc, te: trailers, user-agent: grpc-java-netty/1.50.2, grpc-accept-encoding: gzip, grpc-timeout: 119994m] streamDependency=0 weight=16 exclusive=false padding=0 endStream=false
+09:00:37.406 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND DATA: streamId=9 padding=0 endStream=false length=5 bytes=0000000000
+09:00:37.406 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND DATA: streamId=9 padding=0 endStream=true length=0 bytes=
+09:00:37.482 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND PING: ack=true bytes=1234
+09:00:37.484 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND PING: ack=false bytes=1234
+09:00:37.484 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND PING: ack=true bytes=1234
+09:00:38.368 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND HEADERS: streamId=9 headers=GrpcHttp2ResponseHeaders[:status: 200, content-type: application/grpc, grpc-encoding: identity, grpc-accept-encoding: gzip] padding=0 endStream=false
+09:00:38.472 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=9 padding=0 endStream=false length=11759 bytes=0000002dea0ae75b3c3f786d6c2076657273696f6e3d27312e302720656e636f64696e673d275554462d3827207374616e64616c6f6e653d2779657327203f3e...
+09:00:38.473 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND PING: ack=false bytes=1234
+09:00:38.473 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND HEADERS: streamId=9 headers=GrpcHttp2ResponseHeaders[grpc-status: 0] padding=0 endStream=true
+09:00:38.480 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND PING: ack=true bytes=1234
+09:00:38.523 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND HEADERS: streamId=11 headers=GrpcHttp2OutboundHeaders[:authority: localhost:7001, :path: /maestro_android.MaestroDriver/deviceInfo, :method: POST, :scheme: http, content-type: application/grpc, te: trailers, user-agent: grpc-java-netty/1.50.2, grpc-accept-encoding: gzip, grpc-timeout: 119996m] streamDependency=0 weight=16 exclusive=false padding=0 endStream=false
+09:00:38.525 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND DATA: streamId=11 padding=0 endStream=true length=5 bytes=0000000000
+09:00:38.580 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND PING: ack=false bytes=1234
+09:00:38.580 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND PING: ack=true bytes=1234
+09:00:38.584 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND HEADERS: streamId=11 headers=GrpcHttp2ResponseHeaders[:status: 200, content-type: application/grpc, grpc-encoding: identity, grpc-accept-encoding: gzip] padding=0 endStream=false
+09:00:38.585 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=11 padding=0 endStream=false length=11 bytes=000000000608b80810e012
+09:00:38.586 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND PING: ack=false bytes=1234
+09:00:38.589 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND HEADERS: streamId=11 headers=GrpcHttp2ResponseHeaders[grpc-status: 0] padding=0 endStream=true
+09:00:38.590 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND HEADERS: streamId=13 headers=GrpcHttp2OutboundHeaders[:authority: localhost:7001, :path: /maestro_android.MaestroDriver/viewHierarchy, :method: POST, :scheme: http, content-type: application/grpc, te: trailers, user-agent: grpc-java-netty/1.50.2, grpc-accept-encoding: gzip, grpc-timeout: 119999m] streamDependency=0 weight=16 exclusive=false padding=0 endStream=false
+09:00:38.591 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND DATA: streamId=13 padding=0 endStream=true length=5 bytes=0000000000
+09:00:38.594 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND PING: ack=true bytes=1234
+09:00:38.635 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND PING: ack=false bytes=1234
+09:00:38.636 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND PING: ack=true bytes=1234
+09:00:39.448 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND HEADERS: streamId=13 headers=GrpcHttp2ResponseHeaders[:status: 200, content-type: application/grpc, grpc-encoding: identity, grpc-accept-encoding: gzip] padding=0 endStream=false
+09:00:39.494 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=13 padding=0 endStream=false length=14068 bytes=00000036ef0aec6d3c3f786d6c2076657273696f6e3d27312e302720656e636f64696e673d275554462d3827207374616e64616c6f6e653d2779657327203f3e...
+09:00:39.494 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND PING: ack=false bytes=1234
+09:00:39.494 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND HEADERS: streamId=13 headers=GrpcHttp2ResponseHeaders[grpc-status: 0] padding=0 endStream=true
+09:00:39.506 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND PING: ack=true bytes=1234
+09:00:39.513 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND HEADERS: streamId=15 headers=GrpcHttp2OutboundHeaders[:authority: localhost:7001, :path: /maestro_android.MaestroDriver/deviceInfo, :method: POST, :scheme: http, content-type: application/grpc, te: trailers, user-agent: grpc-java-netty/1.50.2, grpc-accept-encoding: gzip, grpc-timeout: 119999m] streamDependency=0 weight=16 exclusive=false padding=0 endStream=false
+09:00:39.514 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND DATA: streamId=15 padding=0 endStream=true length=5 bytes=0000000000
+09:00:39.521 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND PING: ack=false bytes=1234
+09:00:39.521 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND PING: ack=true bytes=1234
+09:00:39.552 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND HEADERS: streamId=15 headers=GrpcHttp2ResponseHeaders[:status: 200, content-type: application/grpc, grpc-encoding: identity, grpc-accept-encoding: gzip] padding=0 endStream=false
+09:00:39.553 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=15 padding=0 endStream=false length=11 bytes=000000000608b80810e012
+09:00:39.554 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND PING: ack=false bytes=1234
+09:00:39.554 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND HEADERS: streamId=15 headers=GrpcHttp2ResponseHeaders[grpc-status: 0] padding=0 endStream=true
+09:00:39.555 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND HEADERS: streamId=17 headers=GrpcHttp2OutboundHeaders[:authority: localhost:7001, :path: /maestro_android.MaestroDriver/viewHierarchy, :method: POST, :scheme: http, content-type: application/grpc, te: trailers, user-agent: grpc-java-netty/1.50.2, grpc-accept-encoding: gzip, grpc-timeout: 119999m] streamDependency=0 weight=16 exclusive=false padding=0 endStream=false
+09:00:39.557 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND DATA: streamId=17 padding=0 endStream=true length=5 bytes=0000000000
+09:00:39.578 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND PING: ack=true bytes=1234
+09:00:39.668 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND PING: ack=false bytes=1234
+09:00:39.669 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND PING: ack=true bytes=1234
+09:00:47.981 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND HEADERS: streamId=17 headers=GrpcHttp2ResponseHeaders[:status: 200, content-type: application/grpc, grpc-encoding: identity, grpc-accept-encoding: gzip] padding=0 endStream=false
+09:00:48.292 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=17 padding=0 endStream=false length=16384 bytes=00000073b60ab2e7013c3f786d6c2076657273696f6e3d27312e302720656e636f64696e673d275554462d3827207374616e64616c6f6e653d2779657327203f...
+09:00:48.293 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND PING: ack=false bytes=1234
+09:00:48.295 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=17 padding=0 endStream=false length=13243 bytes=66616c736522206c6f6e672d636c69636b61626c653d2266616c7365222070617373776f72643d2266616c7365222073656c65637465643d2266616c73652220...
+09:00:48.297 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND HEADERS: streamId=17 headers=GrpcHttp2ResponseHeaders[grpc-status: 0] padding=0 endStream=true
+09:00:48.300 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND PING: ack=true bytes=1234
+09:00:48.313 [ INFO] maestro.cli.runner.TestSuiteInteractor.invoke: Assert that "Skip setup|跳过引导|网关总览" is visible COMPLETED
+09:00:48.314 [ INFO] maestro.cli.runner.TestSuiteInteractor.invoke: Take screenshot screenshots/01-launch-first-screen RUNNING
+09:00:48.314 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot to a file: screenshots/01-launch-first-screen.png
+09:00:48.315 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+09:00:48.320 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND HEADERS: streamId=19 headers=GrpcHttp2OutboundHeaders[:authority: localhost:7001, :path: /maestro_android.MaestroDriver/screenshot, :method: POST, :scheme: http, content-type: application/grpc, te: trailers, user-agent: grpc-java-netty/1.50.2, grpc-accept-encoding: gzip, grpc-timeout: 119995m] streamDependency=0 weight=16 exclusive=false padding=0 endStream=false
+09:00:48.321 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND DATA: streamId=19 padding=0 endStream=true length=5 bytes=0000000000
+09:00:48.331 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND PING: ack=false bytes=1234
+09:00:48.332 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND PING: ack=true bytes=1234
+09:00:49.368 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND HEADERS: streamId=19 headers=GrpcHttp2ResponseHeaders[:status: 200, content-type: application/grpc, grpc-encoding: identity, grpc-accept-encoding: gzip] padding=0 endStream=false
+09:00:49.373 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=19 padding=0 endStream=false length=16384 bytes=0000057a7e0afaf41589504e470d0a1a0a0000000d4948445200000438000009600802000000e2781082000000017352474200aece1ce9000000037342495408...
+09:00:49.374 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND PING: ack=false bytes=1234
+09:00:49.374 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=19 padding=0 endStream=false length=16384 bytes=694951227530c2820000000090e1f3f903814020100c8542a15018472fa00b8aa2cc6693d96cb65a2d56ab35193de6e3e3f70702814030180a06238d87299829...
+09:00:49.375 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=19 padding=0 endStream=false length=16384 bytes=1b22e184d0458af2241af87d155aa8c9a70f2f22ea299232efa7655b41aff14287669317664b452c421d5d19784485ca934329764157a9244ef0d9895f1108db...
+09:00:49.376 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=19 padding=0 endStream=false length=16384 bytes=7ceb5d77dce178193fa2e039369397d0f1349a2a904313502b0d5804a095039882250a3a132203daa3ce049d53a7a627ec241ab9a1d8b8820192a9125626e821...
+09:00:49.376 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=19 padding=0 endStream=false length=16384 bytes=55d5ab2f4e3af5d83f9167600060fcd1471414164880c2fa85bdf6db872bfff20b2ff974f61c035d2925c0dad56bfe7df53f2f39e7022e23006cdbb60d5b330a...
+09:00:49.376 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=19 padding=0 endStream=false length=16384 bytes=b7e6f324d80e5576eb4565bfd0c53a895aecc971926fa5a7a7e39820c433512cc4ed7539ad5b2bb52ef65ea94577488c774b6485110cd5bea9f22fc0318d1333...
+09:00:49.376 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=19 padding=0 endStream=false length=16183 bytes=fedd7b744fb15fcfa772244f3968cf95517c7f4c7b35055723e6dc96c03073548129d044cd4425f342a6339d060ac198e84fbefcfcc9e123742f7014527adaee...
+09:00:49.379 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=19 padding=0 endStream=false length=16384 bytes=bf170573df38d01d37da6dc408882a77ba5285c17de8914057f21957313db6173137911db0a66aa855299100528242e0111ceea024b98c7fe73880042935a629...
+09:00:49.379 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=19 padding=0 endStream=false length=16384 bytes=6fd8250864c639336c45d0deca70403072e4085909b575754ecb57af5eddd8d828cc76cb6d3777c8ee00764e77738545eb89174e36545535363480bb09249661...
+09:00:49.379 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=19 padding=0 endStream=false length=16384 bytes=f3d3e9fa3c36f59a86e4d346f800170986a885ba7661787b45d90422e4823683a73deaf84f3a787874183e56e8c42581f04356ac2d697712897ee2ad9029e706...
+09:00:49.379 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=19 padding=0 endStream=false length=16384 bytes=fd67bffcc53ffcf217ff70bba4947bde3c4367b125ae504c004d03e1c7a9c28da2288094d464a4921f1919bd7c8911a782fc1cae8299a200d2d903e0cb4a1f5a...
+09:00:49.381 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=19 padding=0 endStream=false length=16384 bytes=b206212410f0ad764be2e2a2b1dffce953e7711c187b692b1c40382052dacd6764a6e1572895aa4b17293c958d46e3d5abe6044c297696ba5d4220e017149a6d...
+09:00:49.381 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=19 padding=0 endStream=false length=16183 bytes=fc254b167a318d18000080b780f0c400000000000000003c24203c310000000000000000731850540000000000000000987580a20200000000000000c0ac0314...
+09:00:49.381 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=19 padding=0 endStream=false length=16384 bytes=6c8410ad562b95f649a57d54a78292e1186262c2277cc4f1a25a0b8cd44642a9504aa57d74d761f47b62b52b5bcb6c47abd569b55a7a944342088fc70d090d5a...
+09:00:49.381 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=19 padding=0 endStream=false length=16384 bytes=9e525cdd5c070f1b626464141519f5e8c14372677666e6ba553f1f3c7e585aa81071fcf0317a4a3135351d366a84a3a3437676f6f56bff51b5f36b97ae787b7b...
+09:00:49.381 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=19 padding=0 endStream=false length=16384 bytes=eaadf5e4f19e6be4f93fb96f6c68ea7fc8d14359435c6ef8afddedf6e881edfb7480e26c169b55af751bd8fa4c5be25bd2e4f8919cfe87387a1c5f7cbcf7eb7d...
+09:00:49.422 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=19 padding=0 endStream=false length=16384 bytes=0d29d4c094623537b144773507fcba39857c29a8d4a98b2cb64d2eb659c56eb662c9acc2899289f52d25392885abbb9125120b89475f39e9d6554f32696a70c1...
+09:00:49.423 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=19 padding=0 endStream=false length=16384 bytes=3ed6adccb458b8f0e6d49402e0a28b06dd7863e28156ae3add6aacac3c158d46018c1d3bca6d376b63c78ed27d5cf5f561f76714910f3ffc1880c7e3b9fbeedb...
+09:00:49.423 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=19 padding=0 endStream=false length=16183 bytes=0dbd7be7fbfdbe4c574444444444e795c6c6684d4d1d00c330f2f2439cb2d221176850b16da7b6a64e440cc32828c8e7702f222222faffecdd775c13f7ff07f0...
+09:00:49.423 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=19 padding=0 endStream=false length=16384 bytes=b2de56c0605a0f7735f44a5d5dfda953e74e9d3a47bbe7d779fddd1c27fdadb555440f89cebd483b380c59b3e676dfacf43e62f774f8e69d9c1ce82df0c2c29b...
+09:00:49.424 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=19 padding=0 endStream=false length=16384 bytes=6b357507b85ab1026ffa5105000007794aa272f66cd19a355fb21981accacecefbf0c34f9f7cf2112f2f2f57064644e7ce157ff2c9dac71f7fc8919bf75d78ae...
+09:00:49.424 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=19 padding=0 endStream=false length=15582 bytes=b0e1ef19000000c0710c9ea0c2494aba7ce2c499ab57b3cd9d101d1db962c59279f3e6d8ea8e8392a305150e2ad72404150000001894ec1c546a6b1b58961d36...
+09:00:49.424 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND HEADERS: streamId=19 headers=GrpcHttp2ResponseHeaders[grpc-status: 0] padding=0 endStream=true
+09:00:49.424 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND PING: ack=true bytes=1234
+09:00:49.428 [ INFO] maestro.cli.runner.TestSuiteInteractor.invoke: Take screenshot screenshots/01-launch-first-screen COMPLETED
+09:00:49.428 [ INFO] maestro.cli.runner.TestSuiteInteractor.invoke: Run flow when "Skip setup" is visible RUNNING
+09:00:49.430 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND HEADERS: streamId=21 headers=GrpcHttp2OutboundHeaders[:authority: localhost:7001, :path: /maestro_android.MaestroDriver/deviceInfo, :method: POST, :scheme: http, content-type: application/grpc, te: trailers, user-agent: grpc-java-netty/1.50.2, grpc-accept-encoding: gzip, grpc-timeout: 119999m] streamDependency=0 weight=16 exclusive=false padding=0 endStream=false
+09:00:49.430 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND DATA: streamId=21 padding=0 endStream=true length=5 bytes=0000000000
+09:00:49.434 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND PING: ack=false bytes=1234
+09:00:49.434 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND PING: ack=true bytes=1234
+09:00:49.437 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND HEADERS: streamId=21 headers=GrpcHttp2ResponseHeaders[:status: 200, content-type: application/grpc, grpc-encoding: identity, grpc-accept-encoding: gzip] padding=0 endStream=false
+09:00:49.438 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=21 padding=0 endStream=false length=11 bytes=000000000608b80810e012
+09:00:49.438 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND PING: ack=false bytes=1234
+09:00:49.438 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND HEADERS: streamId=21 headers=GrpcHttp2ResponseHeaders[grpc-status: 0] padding=0 endStream=true
+09:00:49.439 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND HEADERS: streamId=23 headers=GrpcHttp2OutboundHeaders[:authority: localhost:7001, :path: /maestro_android.MaestroDriver/viewHierarchy, :method: POST, :scheme: http, content-type: application/grpc, te: trailers, user-agent: grpc-java-netty/1.50.2, grpc-accept-encoding: gzip, grpc-timeout: 119999m] streamDependency=0 weight=16 exclusive=false padding=0 endStream=false
+09:00:49.440 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND DATA: streamId=23 padding=0 endStream=true length=5 bytes=0000000000
+09:00:49.440 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND PING: ack=true bytes=1234
+09:00:49.482 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND PING: ack=false bytes=1234
+09:00:49.484 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND PING: ack=true bytes=1234
+09:00:49.646 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND HEADERS: streamId=23 headers=GrpcHttp2ResponseHeaders[:status: 200, content-type: application/grpc, grpc-encoding: identity, grpc-accept-encoding: gzip] padding=0 endStream=false
+09:00:49.686 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=23 padding=0 endStream=false length=16384 bytes=00000073b60ab2e7013c3f786d6c2076657273696f6e3d27312e302720656e636f64696e673d275554462d3827207374616e64616c6f6e653d2779657327203f...
+09:00:49.687 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND PING: ack=false bytes=1234
+09:00:49.687 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=23 padding=0 endStream=false length=13243 bytes=66616c736522206c6f6e672d636c69636b61626c653d2266616c7365222070617373776f72643d2266616c7365222073656c65637465643d2266616c73652220...
+09:00:49.688 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND HEADERS: streamId=23 headers=GrpcHttp2ResponseHeaders[grpc-status: 0] padding=0 endStream=true
+09:00:49.697 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND PING: ack=true bytes=1234
+09:00:49.700 [ INFO] maestro.cli.runner.TestSuiteInteractor.invoke: Tap on "简" RUNNING
+09:00:49.702 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND HEADERS: streamId=25 headers=GrpcHttp2OutboundHeaders[:authority: localhost:7001, :path: /maestro_android.MaestroDriver/deviceInfo, :method: POST, :scheme: http, content-type: application/grpc, te: trailers, user-agent: grpc-java-netty/1.50.2, grpc-accept-encoding: gzip, grpc-timeout: 119999m] streamDependency=0 weight=16 exclusive=false padding=0 endStream=false
+09:00:49.707 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND DATA: streamId=25 padding=0 endStream=true length=5 bytes=0000000000
+09:00:49.715 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND PING: ack=false bytes=1234
+09:00:49.716 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND PING: ack=true bytes=1234
+09:00:49.722 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND HEADERS: streamId=25 headers=GrpcHttp2ResponseHeaders[:status: 200, content-type: application/grpc, grpc-encoding: identity, grpc-accept-encoding: gzip] padding=0 endStream=false
+09:00:49.722 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=25 padding=0 endStream=false length=11 bytes=000000000608b80810e012
+09:00:49.722 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND PING: ack=false bytes=1234
+09:00:49.723 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND HEADERS: streamId=25 headers=GrpcHttp2ResponseHeaders[grpc-status: 0] padding=0 endStream=true
+09:00:49.724 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND HEADERS: streamId=27 headers=GrpcHttp2OutboundHeaders[:authority: localhost:7001, :path: /maestro_android.MaestroDriver/viewHierarchy, :method: POST, :scheme: http, content-type: application/grpc, te: trailers, user-agent: grpc-java-netty/1.50.2, grpc-accept-encoding: gzip, grpc-timeout: 119999m] streamDependency=0 weight=16 exclusive=false padding=0 endStream=false
+09:00:49.724 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND DATA: streamId=27 padding=0 endStream=true length=5 bytes=0000000000
+09:00:49.726 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND PING: ack=true bytes=1234
+09:00:49.767 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND PING: ack=false bytes=1234
+09:00:49.767 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND PING: ack=true bytes=1234
+09:00:50.003 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND HEADERS: streamId=27 headers=GrpcHttp2ResponseHeaders[:status: 200, content-type: application/grpc, grpc-encoding: identity, grpc-accept-encoding: gzip] padding=0 endStream=false
+09:00:50.046 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=27 padding=0 endStream=false length=16384 bytes=00000073b60ab2e7013c3f786d6c2076657273696f6e3d27312e302720656e636f64696e673d275554462d3827207374616e64616c6f6e653d2779657327203f...
+09:00:50.046 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND PING: ack=false bytes=1234
+09:00:50.047 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=27 padding=0 endStream=false length=13243 bytes=66616c736522206c6f6e672d636c69636b61626c653d2266616c7365222070617373776f72643d2266616c7365222073656c65637465643d2266616c73652220...
+09:00:50.047 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND HEADERS: streamId=27 headers=GrpcHttp2ResponseHeaders[grpc-status: 0] padding=0 endStream=true
+09:00:50.059 [ INFO] maestro.Maestro.tap-BUbHBYE: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=简, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=true, bounds=[811,146][884,212], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.ToggleButton}, children=[], clickable=true, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=811, y=146, width=73, height=66))
+09:00:50.060 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND PING: ack=true bytes=1234
+09:00:50.065 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND HEADERS: streamId=29 headers=GrpcHttp2OutboundHeaders[:authority: localhost:7001, :path: /maestro_android.MaestroDriver/isWindowUpdating, :method: POST, :scheme: http, content-type: application/grpc, te: trailers, user-agent: grpc-java-netty/1.50.2, grpc-accept-encoding: gzip, grpc-timeout: 119995m] streamDependency=0 weight=16 exclusive=false padding=0 endStream=false
+09:00:50.065 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND DATA: streamId=29 padding=0 endStream=false length=21 bytes=00000000100a0e6465762e7177697463682e617070
+09:00:50.066 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND DATA: streamId=29 padding=0 endStream=true length=0 bytes=
+09:00:50.072 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND PING: ack=false bytes=1234
+09:00:50.072 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND PING: ack=true bytes=1234
+09:00:50.592 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND HEADERS: streamId=29 headers=GrpcHttp2ResponseHeaders[:status: 200, content-type: application/grpc, grpc-encoding: identity, grpc-accept-encoding: gzip] padding=0 endStream=false
+09:00:50.593 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=29 padding=0 endStream=false length=5 bytes=0000000000
+09:00:50.593 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND PING: ack=false bytes=1234
+09:00:50.594 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND HEADERS: streamId=29 headers=GrpcHttp2ResponseHeaders[grpc-status: 0] padding=0 endStream=true
+09:00:50.596 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND HEADERS: streamId=31 headers=GrpcHttp2OutboundHeaders[:authority: localhost:7001, :path: /maestro_android.MaestroDriver/isWindowUpdating, :method: POST, :scheme: http, content-type: application/grpc, te: trailers, user-agent: grpc-java-netty/1.50.2, grpc-accept-encoding: gzip, grpc-timeout: 119999m] streamDependency=0 weight=16 exclusive=false padding=0 endStream=false
+09:00:50.598 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND DATA: streamId=31 padding=0 endStream=true length=21 bytes=00000000100a0e6465762e7177697463682e617070
+09:00:50.599 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND PING: ack=true bytes=1234
+09:00:50.600 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND PING: ack=false bytes=1234
+09:00:50.600 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND PING: ack=true bytes=1234
+09:00:51.117 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND HEADERS: streamId=31 headers=GrpcHttp2ResponseHeaders[:status: 200, content-type: application/grpc, grpc-encoding: identity, grpc-accept-encoding: gzip] padding=0 endStream=false
+09:00:51.118 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=31 padding=0 endStream=false length=5 bytes=0000000000
+09:00:51.118 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND PING: ack=false bytes=1234
+09:00:51.118 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND HEADERS: streamId=31 headers=GrpcHttp2ResponseHeaders[grpc-status: 0] padding=0 endStream=true
+09:00:51.121 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND HEADERS: streamId=33 headers=GrpcHttp2OutboundHeaders[:authority: localhost:7001, :path: /maestro_android.MaestroDriver/deviceInfo, :method: POST, :scheme: http, content-type: application/grpc, te: trailers, user-agent: grpc-java-netty/1.50.2, grpc-accept-encoding: gzip, grpc-timeout: 119999m] streamDependency=0 weight=16 exclusive=false padding=0 endStream=false
+09:00:51.121 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND DATA: streamId=33 padding=0 endStream=true length=5 bytes=0000000000
+09:00:51.144 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND PING: ack=true bytes=1234
+09:00:51.144 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND PING: ack=false bytes=1234
+09:00:51.144 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND PING: ack=true bytes=1234
+09:00:51.186 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND HEADERS: streamId=33 headers=GrpcHttp2ResponseHeaders[:status: 200, content-type: application/grpc, grpc-encoding: identity, grpc-accept-encoding: gzip] padding=0 endStream=false
+09:00:51.186 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=33 padding=0 endStream=false length=11 bytes=000000000608b80810e012
+09:00:51.187 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND PING: ack=false bytes=1234
+09:00:51.187 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND HEADERS: streamId=33 headers=GrpcHttp2ResponseHeaders[grpc-status: 0] padding=0 endStream=true
+09:00:51.188 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND HEADERS: streamId=35 headers=GrpcHttp2OutboundHeaders[:authority: localhost:7001, :path: /maestro_android.MaestroDriver/viewHierarchy, :method: POST, :scheme: http, content-type: application/grpc, te: trailers, user-agent: grpc-java-netty/1.50.2, grpc-accept-encoding: gzip, grpc-timeout: 119999m] streamDependency=0 weight=16 exclusive=false padding=0 endStream=false
+09:00:51.189 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND DATA: streamId=35 padding=0 endStream=true length=5 bytes=0000000000
+09:00:51.259 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND PING: ack=true bytes=1234
+09:00:51.259 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND PING: ack=false bytes=1234
+09:00:51.260 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND PING: ack=true bytes=1234
+09:00:51.475 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND HEADERS: streamId=35 headers=GrpcHttp2ResponseHeaders[:status: 200, content-type: application/grpc, grpc-encoding: identity, grpc-accept-encoding: gzip] padding=0 endStream=false
+09:00:51.519 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=35 padding=0 endStream=false length=16384 bytes=00000073b60ab2e7013c3f786d6c2076657273696f6e3d27312e302720656e636f64696e673d275554462d3827207374616e64616c6f6e653d2779657327203f...
+09:00:51.520 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND PING: ack=false bytes=1234
+09:00:51.520 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=35 padding=0 endStream=false length=13243 bytes=66616c736522206c6f6e672d636c69636b61626c653d2266616c7365222070617373776f72643d2266616c7365222073656c65637465643d2266616c73652220...
+09:00:51.520 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND HEADERS: streamId=35 headers=GrpcHttp2ResponseHeaders[grpc-status: 0] padding=0 endStream=true
+09:00:51.526 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND PING: ack=true bytes=1234
+09:00:51.533 [ INFO] maestro.Maestro.tap-BUbHBYE: Refreshed element
+09:00:51.537 [ INFO] maestro.Maestro.hierarchyBasedTap-hbl3e4M: Tapping at (847, 179) using hierarchy based logic for wait
+09:00:51.537 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+09:00:51.537 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+09:00:51.538 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND HEADERS: streamId=37 headers=GrpcHttp2OutboundHeaders[:authority: localhost:7001, :path: /maestro_android.MaestroDriver/screenshot, :method: POST, :scheme: http, content-type: application/grpc, te: trailers, user-agent: grpc-java-netty/1.50.2, grpc-accept-encoding: gzip, grpc-timeout: 119999m] streamDependency=0 weight=16 exclusive=false padding=0 endStream=false
+09:00:51.538 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND DATA: streamId=37 padding=0 endStream=false length=5 bytes=0000000000
+09:00:51.539 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND DATA: streamId=37 padding=0 endStream=true length=0 bytes=
+09:00:51.544 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND PING: ack=false bytes=1234
+09:00:51.544 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND PING: ack=true bytes=1234
+09:00:51.865 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND HEADERS: streamId=37 headers=GrpcHttp2ResponseHeaders[:status: 200, content-type: application/grpc, grpc-encoding: identity, grpc-accept-encoding: gzip] padding=0 endStream=false
+09:00:51.869 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=37 padding=0 endStream=false length=16384 bytes=0000057a7e0afaf41589504e470d0a1a0a0000000d4948445200000438000009600802000000e2781082000000017352474200aece1ce9000000037342495408...
+09:00:51.869 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND PING: ack=false bytes=1234
+09:00:51.869 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=37 padding=0 endStream=false length=16384 bytes=694951227530c2820000000090e1f3f903814020100c8542a15018472fa00b8aa2cc6693d96cb65a2d56ab35193de6e3e3f70702814030180a06238d87299829...
+09:00:51.869 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND WINDOW_UPDATE: streamId=0 windowSizeIncrement=536238
+09:00:51.869 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=37 padding=0 endStream=false length=16384 bytes=1b22e184d0458af2241af87d155aa8c9a70f2f22ea299232efa7655b41aff14287669317664b452c421d5d19784485ca934329764157a9244ef0d9895f1108db...
+09:00:51.869 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=37 padding=0 endStream=false length=16384 bytes=7ceb5d77dce178193fa2e039369397d0f1349a2a904313502b0d5804a095039882250a3a132203daa3ce049d53a7a627ec241ab9a1d8b8820192a9125626e821...
+09:00:51.872 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=37 padding=0 endStream=false length=16384 bytes=55d5ab2f4e3af5d83f9167600060fcd1471414164880c2fa85bdf6db872bfff20b2ff974f61c035d2925c0dad56bfe7df53f2f39e7022e23006cdbb60d5b330a...
+09:00:51.872 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=37 padding=0 endStream=false length=16384 bytes=b7e6f324d80e5576eb4565bfd0c53a895aecc971926fa5a7a7e39820c433512cc4ed7539ad5b2bb52ef65ea94577488c774b6485110cd5bea9f22fc0318d1333...
+09:00:51.872 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=37 padding=0 endStream=false length=16183 bytes=fedd7b744fb15fcfa772244f3968cf95517c7f4c7b35055723e6dc96c03073548129d044cd4425f342a6339d060ac198e84fbefcfcc9e123742f7014527adaee...
+09:00:51.872 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=37 padding=0 endStream=false length=16384 bytes=bf170573df38d01d37da6dc408882a77ba5285c17de8914057f21957313db6173137911db0a66aa855299100528242e0111ceea024b98c7fe73880042935a629...
+09:00:51.877 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=37 padding=0 endStream=false length=16384 bytes=6fd8250864c639336c45d0deca70403072e4085909b575754ecb57af5eddd8d828cc76cb6d3777c8ee00764e77738545eb89174e36545535363480bb09249661...
+09:00:51.877 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=37 padding=0 endStream=false length=16384 bytes=f3d3e9fa3c36f59a86e4d346f800170986a885ba7661787b45d90422e4823683a73deaf84f3a787874183e56e8c42581f04356ac2d697712897ee2ad9029e706...
+09:00:51.878 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=37 padding=0 endStream=false length=16384 bytes=fd67bffcc53ffcf217ff70bba4947bde3c4367b125ae504c004d03e1c7a9c28da2288094d464a4921f1919bd7c8911a782fc1cae8299a200d2d903e0cb4a1f5a...
+09:00:51.878 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=37 padding=0 endStream=false length=16384 bytes=b206212410f0ad764be2e2a2b1dffce953e7711c187b692b1c40382052dacd6764a6e1572895aa4b17293c958d46e3d5abe6044c297696ba5d4220e017149a6d...
+09:00:51.880 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=37 padding=0 endStream=false length=16183 bytes=fc254b167a318d18000080b780f0c400000000000000003c24203c310000000000000000731850540000000000000000987580a20200000000000000c0ac0314...
+09:00:51.880 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=37 padding=0 endStream=false length=16384 bytes=6c8410ad562b95f649a57d54a78292e1186262c2277cc4f1a25a0b8cd44642a9504aa57d74d761f47b62b52b5bcb6c47abd569b55a7a944342088fc70d090d5a...
+09:00:51.880 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=37 padding=0 endStream=false length=16384 bytes=9e525cdd5c070f1b626464141519f5e8c14372677666e6ba553f1f3c7e585aa81071fcf0317a4a3135351d366a84a3a3437676f6f56bff51b5f36b97ae787b7b...
+09:00:51.880 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=37 padding=0 endStream=false length=16384 bytes=eaadf5e4f19e6be4f93fb96f6c68ea7fc8d14359435c6ef8afddedf6e881edfb7480e26c169b55af751bd8fa4c5be25bd2e4f8919cfe87387a1c5f7cbcf7eb7d...
+09:00:51.884 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=37 padding=0 endStream=false length=16384 bytes=0d29d4c094623537b144773507fcba39857c29a8d4a98b2cb64d2eb659c56eb662c9acc2899289f52d25392885abbb9125120b89475f39e9d6554f32696a70c1...
+09:00:51.884 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=37 padding=0 endStream=false length=16384 bytes=3ed6adccb458b8f0e6d49402e0a28b06dd7863e28156ae3add6aacac3c158d46018c1d3bca6d376b63c78ed27d5cf5f561f76714910f3ffc1880c7e3b9fbeedb...
+09:00:51.884 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=37 padding=0 endStream=false length=16183 bytes=0dbd7be7fbfdbe4c574444444444e795c6c6684d4d1d00c330f2f2439cb2d221176850b16da7b6a64e440cc32828c8e7702f222222faffecdd775c13f7ff07f0...
+09:00:51.884 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=37 padding=0 endStream=false length=16384 bytes=b2de56c0605a0f7735f44a5d5dfda953e74e9d3a47bbe7d779fddd1c27fdadb555440f89cebd483b380c59b3e676dfacf43e62f774f8e69d9c1ce82df0c2c29b...
+09:00:51.925 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=37 padding=0 endStream=false length=16384 bytes=6b357507b85ab1026ffa5105000007794aa272f66cd19a355fb21981accacecefbf0c34f9f7cf2112f2f2f57064644e7ce157ff2c9dac71f7fc8919bf75d78ae...
+09:00:51.926 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=37 padding=0 endStream=false length=15582 bytes=b0e1ef19000000c0710c9ea0c2494aba7ce2c499ab57b3cd9d101d1db962c59279f3e6d8ea8e8392a305150e2ad72404150000001894ec1c546a6b1b58961d36...
+09:00:51.926 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND HEADERS: streamId=37 headers=GrpcHttp2ResponseHeaders[grpc-status: 0] padding=0 endStream=true
+09:00:51.927 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND PING: ack=true bytes=1234
+09:00:52.200 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND HEADERS: streamId=39 headers=GrpcHttp2OutboundHeaders[:authority: localhost:7001, :path: /maestro_android.MaestroDriver/tap, :method: POST, :scheme: http, content-type: application/grpc, te: trailers, user-agent: grpc-java-netty/1.50.2, grpc-accept-encoding: gzip, grpc-timeout: 119996m] streamDependency=0 weight=16 exclusive=false padding=0 endStream=false
+09:00:52.201 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND DATA: streamId=39 padding=0 endStream=true length=11 bytes=000000000608cf0610b301
+09:00:52.211 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND PING: ack=false bytes=1234
+09:00:52.211 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND PING: ack=true bytes=1234
+09:00:52.527 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND HEADERS: streamId=39 headers=GrpcHttp2ResponseHeaders[:status: 200, content-type: application/grpc, grpc-encoding: identity, grpc-accept-encoding: gzip] padding=0 endStream=false
+09:00:52.528 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=39 padding=0 endStream=false length=5 bytes=0000000000
+09:00:52.529 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND PING: ack=false bytes=1234
+09:00:52.530 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND HEADERS: streamId=39 headers=GrpcHttp2ResponseHeaders[grpc-status: 0] padding=0 endStream=true
+09:00:52.534 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND HEADERS: streamId=41 headers=GrpcHttp2OutboundHeaders[:authority: localhost:7001, :path: /maestro_android.MaestroDriver/deviceInfo, :method: POST, :scheme: http, content-type: application/grpc, te: trailers, user-agent: grpc-java-netty/1.50.2, grpc-accept-encoding: gzip, grpc-timeout: 119999m] streamDependency=0 weight=16 exclusive=false padding=0 endStream=false
+09:00:52.535 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND DATA: streamId=41 padding=0 endStream=true length=5 bytes=0000000000
+09:00:52.547 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND PING: ack=true bytes=1234
+09:00:52.547 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND PING: ack=false bytes=1234
+09:00:52.547 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND PING: ack=true bytes=1234
+09:00:52.561 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND HEADERS: streamId=41 headers=GrpcHttp2ResponseHeaders[:status: 200, content-type: application/grpc, grpc-encoding: identity, grpc-accept-encoding: gzip] padding=0 endStream=false
+09:00:52.562 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=41 padding=0 endStream=false length=11 bytes=000000000608b80810e012
+09:00:52.562 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND PING: ack=false bytes=1234
+09:00:52.563 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND HEADERS: streamId=41 headers=GrpcHttp2ResponseHeaders[grpc-status: 0] padding=0 endStream=true
+09:00:52.567 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND HEADERS: streamId=43 headers=GrpcHttp2OutboundHeaders[:authority: localhost:7001, :path: /maestro_android.MaestroDriver/viewHierarchy, :method: POST, :scheme: http, content-type: application/grpc, te: trailers, user-agent: grpc-java-netty/1.50.2, grpc-accept-encoding: gzip, grpc-timeout: 119999m] streamDependency=0 weight=16 exclusive=false padding=0 endStream=false
+09:00:52.568 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND DATA: streamId=43 padding=0 endStream=true length=5 bytes=0000000000
+09:00:52.594 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND PING: ack=true bytes=1234
+09:00:52.640 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND PING: ack=false bytes=1234
+09:00:52.641 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND PING: ack=true bytes=1234
+09:00:53.633 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND HEADERS: streamId=43 headers=GrpcHttp2ResponseHeaders[:status: 200, content-type: application/grpc, grpc-encoding: identity, grpc-accept-encoding: gzip] padding=0 endStream=false
+09:00:53.674 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=43 padding=0 endStream=false length=16384 bytes=000000739c0a98e7013c3f786d6c2076657273696f6e3d27312e302720656e636f64696e673d275554462d3827207374616e64616c6f6e653d2779657327203f...
+09:00:53.674 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND PING: ack=false bytes=1234
+09:00:53.674 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=43 padding=0 endStream=false length=13217 bytes=2070617373776f72643d2266616c7365222073656c65637465643d2266616c7365222076697369626c652d746f2d757365723d22747275652220626f756e6473...
+09:00:53.674 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND HEADERS: streamId=43 headers=GrpcHttp2ResponseHeaders[grpc-status: 0] padding=0 endStream=true
+09:00:53.685 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND PING: ack=true bytes=1234
+09:00:53.687 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND HEADERS: streamId=45 headers=GrpcHttp2OutboundHeaders[:authority: localhost:7001, :path: /maestro_android.MaestroDriver/deviceInfo, :method: POST, :scheme: http, content-type: application/grpc, te: trailers, user-agent: grpc-java-netty/1.50.2, grpc-accept-encoding: gzip, grpc-timeout: 119999m] streamDependency=0 weight=16 exclusive=false padding=0 endStream=false
+09:00:53.689 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND DATA: streamId=45 padding=0 endStream=true length=5 bytes=0000000000
+09:00:53.700 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND PING: ack=false bytes=1234
+09:00:53.701 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND PING: ack=true bytes=1234
+09:00:53.706 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND HEADERS: streamId=45 headers=GrpcHttp2ResponseHeaders[:status: 200, content-type: application/grpc, grpc-encoding: identity, grpc-accept-encoding: gzip] padding=0 endStream=false
+09:00:53.706 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=45 padding=0 endStream=false length=11 bytes=000000000608b80810e012
+09:00:53.706 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND PING: ack=false bytes=1234
+09:00:53.706 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND HEADERS: streamId=45 headers=GrpcHttp2ResponseHeaders[grpc-status: 0] padding=0 endStream=true
+09:00:53.708 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND HEADERS: streamId=47 headers=GrpcHttp2OutboundHeaders[:authority: localhost:7001, :path: /maestro_android.MaestroDriver/viewHierarchy, :method: POST, :scheme: http, content-type: application/grpc, te: trailers, user-agent: grpc-java-netty/1.50.2, grpc-accept-encoding: gzip, grpc-timeout: 119999m] streamDependency=0 weight=16 exclusive=false padding=0 endStream=false
+09:00:53.711 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND DATA: streamId=47 padding=0 endStream=true length=5 bytes=0000000000
+09:00:53.713 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND PING: ack=true bytes=1234
+09:00:53.755 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND PING: ack=false bytes=1234
+09:00:53.756 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND PING: ack=true bytes=1234
+09:00:53.985 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND HEADERS: streamId=47 headers=GrpcHttp2ResponseHeaders[:status: 200, content-type: application/grpc, grpc-encoding: identity, grpc-accept-encoding: gzip] padding=0 endStream=false
+09:00:54.025 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=47 padding=0 endStream=false length=16384 bytes=000000739c0a98e7013c3f786d6c2076657273696f6e3d27312e302720656e636f64696e673d275554462d3827207374616e64616c6f6e653d2779657327203f...
+09:00:54.026 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND PING: ack=false bytes=1234
+09:00:54.026 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=47 padding=0 endStream=false length=13217 bytes=2070617373776f72643d2266616c7365222073656c65637465643d2266616c7365222076697369626c652d746f2d757365723d22747275652220626f756e6473...
+09:00:54.027 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND HEADERS: streamId=47 headers=GrpcHttp2ResponseHeaders[grpc-status: 0] padding=0 endStream=true
+09:00:54.033 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND PING: ack=true bytes=1234
+09:00:54.038 [ INFO] maestro.Maestro.hierarchyBasedTap-hbl3e4M: Something have changed in the UI judging by view hierarchy. Proceed.
+09:00:54.038 [ INFO] maestro.cli.runner.TestSuiteInteractor.invoke: Tap on "简" COMPLETED
+09:00:54.038 [ INFO] maestro.cli.runner.TestSuiteInteractor.invoke: Assert that "跳过引导" is visible RUNNING
+09:00:54.040 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND HEADERS: streamId=49 headers=GrpcHttp2OutboundHeaders[:authority: localhost:7001, :path: /maestro_android.MaestroDriver/deviceInfo, :method: POST, :scheme: http, content-type: application/grpc, te: trailers, user-agent: grpc-java-netty/1.50.2, grpc-accept-encoding: gzip, grpc-timeout: 119999m] streamDependency=0 weight=16 exclusive=false padding=0 endStream=false
+09:00:54.041 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND DATA: streamId=49 padding=0 endStream=true length=5 bytes=0000000000
+09:00:54.049 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND PING: ack=false bytes=1234
+09:00:54.049 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND PING: ack=true bytes=1234
+09:00:54.057 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND HEADERS: streamId=49 headers=GrpcHttp2ResponseHeaders[:status: 200, content-type: application/grpc, grpc-encoding: identity, grpc-accept-encoding: gzip] padding=0 endStream=false
+09:00:54.057 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=49 padding=0 endStream=false length=11 bytes=000000000608b80810e012
+09:00:54.057 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND PING: ack=false bytes=1234
+09:00:54.058 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND HEADERS: streamId=49 headers=GrpcHttp2ResponseHeaders[grpc-status: 0] padding=0 endStream=true
+09:00:54.062 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND HEADERS: streamId=51 headers=GrpcHttp2OutboundHeaders[:authority: localhost:7001, :path: /maestro_android.MaestroDriver/viewHierarchy, :method: POST, :scheme: http, content-type: application/grpc, te: trailers, user-agent: grpc-java-netty/1.50.2, grpc-accept-encoding: gzip, grpc-timeout: 119999m] streamDependency=0 weight=16 exclusive=false padding=0 endStream=false
+09:00:54.063 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND DATA: streamId=51 padding=0 endStream=true length=5 bytes=0000000000
+09:00:54.068 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND PING: ack=true bytes=1234
+09:00:54.109 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND PING: ack=false bytes=1234
+09:00:54.109 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND PING: ack=true bytes=1234
+09:00:54.257 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND HEADERS: streamId=51 headers=GrpcHttp2ResponseHeaders[:status: 200, content-type: application/grpc, grpc-encoding: identity, grpc-accept-encoding: gzip] padding=0 endStream=false
+09:00:54.299 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=51 padding=0 endStream=false length=16384 bytes=000000739c0a98e7013c3f786d6c2076657273696f6e3d27312e302720656e636f64696e673d275554462d3827207374616e64616c6f6e653d2779657327203f...
+09:00:54.299 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND PING: ack=false bytes=1234
+09:00:54.300 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=51 padding=0 endStream=false length=13217 bytes=2070617373776f72643d2266616c7365222073656c65637465643d2266616c7365222076697369626c652d746f2d757365723d22747275652220626f756e6473...
+09:00:54.300 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND HEADERS: streamId=51 headers=GrpcHttp2ResponseHeaders[grpc-status: 0] padding=0 endStream=true
+09:00:54.302 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND PING: ack=true bytes=1234
+09:00:54.309 [ INFO] maestro.cli.runner.TestSuiteInteractor.invoke: Assert that "跳过引导" is visible COMPLETED
+09:00:54.310 [ INFO] maestro.cli.runner.TestSuiteInteractor.invoke: Run flow when "Skip setup" is visible COMPLETED
+09:00:54.310 [ INFO] maestro.cli.runner.TestSuiteInteractor.invoke: Assert that "把散落的 AI 订阅，接进一个本机工作台" is visible RUNNING
+09:00:54.317 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND HEADERS: streamId=53 headers=GrpcHttp2OutboundHeaders[:authority: localhost:7001, :path: /maestro_android.MaestroDriver/deviceInfo, :method: POST, :scheme: http, content-type: application/grpc, te: trailers, user-agent: grpc-java-netty/1.50.2, grpc-accept-encoding: gzip, grpc-timeout: 119999m] streamDependency=0 weight=16 exclusive=false padding=0 endStream=false
+09:00:54.318 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND DATA: streamId=53 padding=0 endStream=true length=5 bytes=0000000000
+09:00:54.330 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND PING: ack=false bytes=1234
+09:00:54.331 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND PING: ack=true bytes=1234
+09:00:54.339 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND HEADERS: streamId=53 headers=GrpcHttp2ResponseHeaders[:status: 200, content-type: application/grpc, grpc-encoding: identity, grpc-accept-encoding: gzip] padding=0 endStream=false
+09:00:54.340 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=53 padding=0 endStream=false length=11 bytes=000000000608b80810e012
+09:00:54.340 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND PING: ack=false bytes=1234
+09:00:54.340 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND HEADERS: streamId=53 headers=GrpcHttp2ResponseHeaders[grpc-status: 0] padding=0 endStream=true
+09:00:54.342 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND HEADERS: streamId=55 headers=GrpcHttp2OutboundHeaders[:authority: localhost:7001, :path: /maestro_android.MaestroDriver/viewHierarchy, :method: POST, :scheme: http, content-type: application/grpc, te: trailers, user-agent: grpc-java-netty/1.50.2, grpc-accept-encoding: gzip, grpc-timeout: 119999m] streamDependency=0 weight=16 exclusive=false padding=0 endStream=false
+09:00:54.344 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND DATA: streamId=55 padding=0 endStream=true length=5 bytes=0000000000
+09:00:54.354 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND PING: ack=true bytes=1234
+09:00:54.395 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND PING: ack=false bytes=1234
+09:00:54.396 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND PING: ack=true bytes=1234
+09:00:54.457 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND HEADERS: streamId=55 headers=GrpcHttp2ResponseHeaders[:status: 200, content-type: application/grpc, grpc-encoding: identity, grpc-accept-encoding: gzip] padding=0 endStream=false
+09:00:54.504 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=55 padding=0 endStream=false length=16384 bytes=000000739c0a98e7013c3f786d6c2076657273696f6e3d27312e302720656e636f64696e673d275554462d3827207374616e64616c6f6e653d2779657327203f...
+09:00:54.505 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND PING: ack=false bytes=1234
+09:00:54.507 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=55 padding=0 endStream=false length=13217 bytes=2070617373776f72643d2266616c7365222073656c65637465643d2266616c7365222076697369626c652d746f2d757365723d22747275652220626f756e6473...
+09:00:54.507 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND HEADERS: streamId=55 headers=GrpcHttp2ResponseHeaders[grpc-status: 0] padding=0 endStream=true
+09:00:54.512 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND PING: ack=true bytes=1234
+09:00:54.519 [ INFO] maestro.cli.runner.TestSuiteInteractor.invoke: Assert that "把散落的 AI 订阅，接进一个本机工作台" is visible COMPLETED
+09:00:54.519 [ INFO] maestro.cli.runner.TestSuiteInteractor.invoke: Assert that "跳过引导" is visible RUNNING
+09:00:54.521 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND HEADERS: streamId=57 headers=GrpcHttp2OutboundHeaders[:authority: localhost:7001, :path: /maestro_android.MaestroDriver/deviceInfo, :method: POST, :scheme: http, content-type: application/grpc, te: trailers, user-agent: grpc-java-netty/1.50.2, grpc-accept-encoding: gzip, grpc-timeout: 119999m] streamDependency=0 weight=16 exclusive=false padding=0 endStream=false
+09:00:54.522 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND DATA: streamId=57 padding=0 endStream=true length=5 bytes=0000000000
+09:00:54.534 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND PING: ack=false bytes=1234
+09:00:54.534 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND PING: ack=true bytes=1234
+09:00:54.539 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND HEADERS: streamId=57 headers=GrpcHttp2ResponseHeaders[:status: 200, content-type: application/grpc, grpc-encoding: identity, grpc-accept-encoding: gzip] padding=0 endStream=false
+09:00:54.539 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=57 padding=0 endStream=false length=11 bytes=000000000608b80810e012
+09:00:54.540 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND PING: ack=false bytes=1234
+09:00:54.540 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND HEADERS: streamId=57 headers=GrpcHttp2ResponseHeaders[grpc-status: 0] padding=0 endStream=true
+09:00:54.543 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND HEADERS: streamId=59 headers=GrpcHttp2OutboundHeaders[:authority: localhost:7001, :path: /maestro_android.MaestroDriver/viewHierarchy, :method: POST, :scheme: http, content-type: application/grpc, te: trailers, user-agent: grpc-java-netty/1.50.2, grpc-accept-encoding: gzip, grpc-timeout: 119999m] streamDependency=0 weight=16 exclusive=false padding=0 endStream=false
+09:00:54.543 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND DATA: streamId=59 padding=0 endStream=true length=5 bytes=0000000000
+09:00:54.550 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND PING: ack=true bytes=1234
+09:00:54.590 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND PING: ack=false bytes=1234
+09:00:54.590 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND PING: ack=true bytes=1234
+09:00:54.663 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND HEADERS: streamId=59 headers=GrpcHttp2ResponseHeaders[:status: 200, content-type: application/grpc, grpc-encoding: identity, grpc-accept-encoding: gzip] padding=0 endStream=false
+09:00:54.703 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=59 padding=0 endStream=false length=16384 bytes=000000739c0a98e7013c3f786d6c2076657273696f6e3d27312e302720656e636f64696e673d275554462d3827207374616e64616c6f6e653d2779657327203f...
+09:00:54.704 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND PING: ack=false bytes=1234
+09:00:54.704 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=59 padding=0 endStream=false length=13217 bytes=2070617373776f72643d2266616c7365222073656c65637465643d2266616c7365222076697369626c652d746f2d757365723d22747275652220626f756e6473...
+09:00:54.705 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND HEADERS: streamId=59 headers=GrpcHttp2ResponseHeaders[grpc-status: 0] padding=0 endStream=true
+09:00:54.713 [ INFO] maestro.cli.runner.TestSuiteInteractor.invoke: Assert that "跳过引导" is visible COMPLETED
+09:00:54.714 [ INFO] maestro.cli.runner.TestSuiteInteractor.invoke: Take screenshot screenshots/01-launch-onboarding RUNNING
+09:00:54.714 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot to a file: screenshots/01-launch-onboarding.png
+09:00:54.715 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND PING: ack=true bytes=1234
+09:00:54.714 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+09:00:54.719 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND HEADERS: streamId=61 headers=GrpcHttp2OutboundHeaders[:authority: localhost:7001, :path: /maestro_android.MaestroDriver/screenshot, :method: POST, :scheme: http, content-type: application/grpc, te: trailers, user-agent: grpc-java-netty/1.50.2, grpc-accept-encoding: gzip, grpc-timeout: 119999m] streamDependency=0 weight=16 exclusive=false padding=0 endStream=false
+09:00:54.719 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND DATA: streamId=61 padding=0 endStream=true length=5 bytes=0000000000
+09:00:54.725 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND PING: ack=false bytes=1234
+09:00:54.725 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND PING: ack=true bytes=1234
+09:00:54.971 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND HEADERS: streamId=61 headers=GrpcHttp2ResponseHeaders[:status: 200, content-type: application/grpc, grpc-encoding: identity, grpc-accept-encoding: gzip] padding=0 endStream=false
+09:00:54.980 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=61 padding=0 endStream=false length=16384 bytes=0000057b510acdf61589504e470d0a1a0a0000000d4948445200000438000009600802000000e2781082000000017352474200aece1ce9000000037342495408...
+09:00:54.981 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND PING: ack=false bytes=1234
+09:00:54.981 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=61 padding=0 endStream=false length=16384 bytes=9df664a6285c7e7fc0e3f1783c3e23acf01445d9ed36bbdd9e9214255c07232c0800000000195eafcfeff7fbfd816030180c8670f402baa028ca6c3699cd66ab...
+09:00:54.981 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=61 padding=0 endStream=false length=16384 bytes=c3de1c4630ea7fe8bb53d018e2812116af6bdfd6a5aa7bc7a8d4f61435fc1e15586ec5f3fa30c5f519de9a63df661ddad57195ba8fb854e51b3f5633ef54f1d1...
+09:00:54.982 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=61 padding=0 endStream=false length=16384 bytes=f9f495571f3eef7c83916c13d9b8f3d63f4357e78e7becb2c8e28b39dd9bcac2c0606d3aef45e9d5bb4fafde7dcc50c5f03a531dbd7a0d024e6c278dc7d6ea3c...
+09:00:54.982 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND WINDOW_UPDATE: streamId=0 windowSizeIncrement=539876
+09:00:54.991 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=61 padding=0 endStream=false length=16384 bytes=e8c8a828b6cf0acfe9fdfdfdea35f80893846857f940c4820e7489b4a44d1775f6cc1997554a784458fd4f3ea951b756814205457fa451d378118be4ca9767f0...
+09:00:54.991 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=61 padding=0 endStream=false length=16384 bytes=95eaf66a47a5690b1cc6fcdd93545668bbc812f5454276e6a50adabdbe04419399da2e14a1eb02268df021bb52650b8389c84f06c226f65f58bf0a43886a9c57...
+09:00:54.991 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=61 padding=0 endStream=false length=16183 bytes=5a47a18c4296fa184b79253f12c4d25afdd7f2e537dff4295fd1a60b1688389d70ecdb7f71e79d5c22bfbe8ebedab8b7b7b7ee3c80b5d65a2f437524a4ca1828...
+09:00:54.991 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=61 padding=0 endStream=false length=16384 bytes=87d71b70286816c1ad7c79d7906461acb8bcf8920f7fc883c7fa9d2d31e6f360eeb3a964464c3c2c9ca0f42e255e666762684b711ccb7342cebea46b4d9eabef...
+09:00:54.991 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=61 padding=0 endStream=false length=16384 bytes=beee8abe7dfb00ffaef1fc096879a85d2139d0718d88c694f3460901a90350bf09b91dc113715eed14350c627c86d0c79113611e5332050a8440299e469916b3...
+09:00:54.992 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=61 padding=0 endStream=false length=16384 bytes=eb589d0c627545ec67fa3b8be27b08c3d008000b562c15b0d47e2ad1b4ea07819184a6c611fe00b15f6984be2b5b1b148d457410fbcf28da2796ec7523c182bb...
+09:00:54.992 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=61 padding=0 endStream=false length=16384 bytes=108474c038f4732a5c40f33e55f6171527845b29e834427e37d8fe8ece2fc87e4b183398affb3cbec3078f9d3c7e060072f286ae59fb98d16814c5e96cefdafc...
+09:00:54.992 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=61 padding=0 endStream=false length=16384 bytes=4094e42011f6adea15de5b32bc2338bfcaeb9cde15c15787b06b4bf8ab574829e97d3157ae94d05cd4dedeb14b6c172cbd5e171515a5d3696b6aeaf6ef3f3cac...
+09:00:54.992 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=61 padding=0 endStream=false length=16183 bytes=7a7a2525bcc08037fdfa77971c078b8e8ae3f3f9349abe8d8d95ec0d8b0a8b3e7dfa2c7590082a3131f1c2f26f694b4b73a9a08294515f820a00e8e9e96dd9b2...
+09:00:55.010 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=61 padding=0 endStream=false length=16384 bytes=511191637e18b968f95265f6a7af06cf1e3f9df9f3747b4787e9b3670c1e36c4d8d858ee65674f9eb972e93200ac58b3aa43974eb21730188ced7fee1c3f725c...
+09:00:55.011 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=61 padding=0 endStream=false length=16384 bytes=180000000000fc0e12150000000000f03b48540000000000c0ef2051010000000000bf8344050000000000fc0e12150000000000f03b48540000000000c0ef20...
+09:00:55.011 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=61 padding=0 endStream=false length=16384 bytes=4ec5e7903d1e554e75451249e1aa43f638648f459072258b5d34a5ba460000903d1054d28bc3d1e874badc6e8fd7eb9565455114221245519244b3d96cb55aec...
+09:00:55.011 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=61 padding=0 endStream=false length=16384 bytes=e637afbffe0e80dffef6170d3644a4a767bcf5d607cdd6569fdbed310c6fcb6fe25beee4c9d35eafd762b1b479a5f0f4f48c4d9bbe6adb737ff73bdf37aaa0a0...
+09:00:55.011 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=61 padding=0 endStream=false length=16384 bytes=87bf25100822228e2c59b2d4fe733ffdf4938103073878a1ccccccacac2c070b9bc964325bfd87269349a9547187f62bb97efd06110506566fd5aaa5ad328f1e...
+09:00:55.011 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=61 padding=0 endStream=false length=16183 bytes=bababaea3779c4d1e3952ba9a4a7dadb3bbff8e21bcda7317dc86432686ea9f4746567e74179e28f3efad3a4dfc2c6c6eacf7ffe3db45d2512c9c99367c46231...
+09:00:55.011 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=61 padding=0 endStream=false length=16384 bytes=b663c74ebdfcf25e1a0dad27080402814020b406da58cc7b2412496363f3e3c70d35358f61c2407b7b070000c7696cf6cf914e8686062aad14000011eac3e30d...
+09:00:55.011 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=61 padding=0 endStream=false length=16384 bytes=be03fdfb1f317efc45a1935eafaf654165d8b0216565e54ea7c3e974389d4ea7d3e970d8bffa6a6975b5ebd24bc78c18312cf151707bf7ee5fbf7ea3888c1c79...
+09:00:55.012 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=61 padding=0 endStream=false length=15793 bytes=8431d6cc51311354dab23e3662c450c38564c9ddc9f44f3ef9a8eb26d37741ee1254d6addb6874552597629abaf5da5c150a054571381c8adc5d93d1545bf5f5...
+09:00:55.012 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND HEADERS: streamId=61 headers=GrpcHttp2ResponseHeaders[grpc-status: 0] padding=0 endStream=true
+09:00:55.013 [ INFO] maestro.cli.runner.TestSuiteInteractor.invoke: Take screenshot screenshots/01-launch-onboarding COMPLETED
+09:00:55.013 [ INFO] maestro.cli.runner.TestSuiteInteractor.invoke: Tap on "跳过引导" RUNNING
+09:00:55.016 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND HEADERS: streamId=63 headers=GrpcHttp2OutboundHeaders[:authority: localhost:7001, :path: /maestro_android.MaestroDriver/deviceInfo, :method: POST, :scheme: http, content-type: application/grpc, te: trailers, user-agent: grpc-java-netty/1.50.2, grpc-accept-encoding: gzip, grpc-timeout: 119999m] streamDependency=0 weight=16 exclusive=false padding=0 endStream=false
+09:00:55.017 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND DATA: streamId=63 padding=0 endStream=true length=5 bytes=0000000000
+09:00:55.019 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND PING: ack=true bytes=1234
+09:00:55.062 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND PING: ack=false bytes=1234
+09:00:55.062 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND PING: ack=true bytes=1234
+09:00:55.063 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND HEADERS: streamId=63 headers=GrpcHttp2ResponseHeaders[:status: 200, content-type: application/grpc, grpc-encoding: identity, grpc-accept-encoding: gzip] padding=0 endStream=false
+09:00:55.064 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=63 padding=0 endStream=false length=11 bytes=000000000608b80810e012
+09:00:55.064 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND PING: ack=false bytes=1234
+09:00:55.065 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND HEADERS: streamId=63 headers=GrpcHttp2ResponseHeaders[grpc-status: 0] padding=0 endStream=true
+09:00:55.066 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND HEADERS: streamId=65 headers=GrpcHttp2OutboundHeaders[:authority: localhost:7001, :path: /maestro_android.MaestroDriver/viewHierarchy, :method: POST, :scheme: http, content-type: application/grpc, te: trailers, user-agent: grpc-java-netty/1.50.2, grpc-accept-encoding: gzip, grpc-timeout: 119999m] streamDependency=0 weight=16 exclusive=false padding=0 endStream=false
+09:00:55.067 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND DATA: streamId=65 padding=0 endStream=true length=5 bytes=0000000000
+09:00:55.071 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND PING: ack=true bytes=1234
+09:00:55.113 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND PING: ack=false bytes=1234
+09:00:55.113 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND PING: ack=true bytes=1234
+09:00:55.167 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND HEADERS: streamId=65 headers=GrpcHttp2ResponseHeaders[:status: 200, content-type: application/grpc, grpc-encoding: identity, grpc-accept-encoding: gzip] padding=0 endStream=false
+09:00:55.216 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=65 padding=0 endStream=false length=16384 bytes=000000739c0a98e7013c3f786d6c2076657273696f6e3d27312e302720656e636f64696e673d275554462d3827207374616e64616c6f6e653d2779657327203f...
+09:00:55.217 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND PING: ack=false bytes=1234
+09:00:55.217 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=65 padding=0 endStream=false length=13217 bytes=2070617373776f72643d2266616c7365222073656c65637465643d2266616c7365222076697369626c652d746f2d757365723d22747275652220626f756e6473...
+09:00:55.217 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND HEADERS: streamId=65 headers=GrpcHttp2ResponseHeaders[grpc-status: 0] padding=0 endStream=true
+09:00:55.223 [ INFO] maestro.Maestro.tap-BUbHBYE: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=跳过引导, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=true, bounds=[49,2270][233,2388], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.Button}, children=[], clickable=true, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=49, y=2270, width=184, height=118))
+09:00:55.227 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND PING: ack=true bytes=1234
+09:00:55.227 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND HEADERS: streamId=67 headers=GrpcHttp2OutboundHeaders[:authority: localhost:7001, :path: /maestro_android.MaestroDriver/isWindowUpdating, :method: POST, :scheme: http, content-type: application/grpc, te: trailers, user-agent: grpc-java-netty/1.50.2, grpc-accept-encoding: gzip, grpc-timeout: 119999m] streamDependency=0 weight=16 exclusive=false padding=0 endStream=false
+09:00:55.227 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND DATA: streamId=67 padding=0 endStream=true length=21 bytes=00000000100a0e6465762e7177697463682e617070
+09:00:55.232 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND PING: ack=false bytes=1234
+09:00:55.232 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND PING: ack=true bytes=1234
+09:00:55.748 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND HEADERS: streamId=67 headers=GrpcHttp2ResponseHeaders[:status: 200, content-type: application/grpc, grpc-encoding: identity, grpc-accept-encoding: gzip] padding=0 endStream=false
+09:00:55.749 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=67 padding=0 endStream=false length=5 bytes=0000000000
+09:00:55.749 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND PING: ack=false bytes=1234
+09:00:55.749 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND HEADERS: streamId=67 headers=GrpcHttp2ResponseHeaders[grpc-status: 0] padding=0 endStream=true
+09:00:55.752 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND HEADERS: streamId=69 headers=GrpcHttp2OutboundHeaders[:authority: localhost:7001, :path: /maestro_android.MaestroDriver/isWindowUpdating, :method: POST, :scheme: http, content-type: application/grpc, te: trailers, user-agent: grpc-java-netty/1.50.2, grpc-accept-encoding: gzip, grpc-timeout: 119999m] streamDependency=0 weight=16 exclusive=false padding=0 endStream=false
+09:00:55.753 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND DATA: streamId=69 padding=0 endStream=true length=21 bytes=00000000100a0e6465762e7177697463682e617070
+09:00:55.754 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND PING: ack=true bytes=1234
+09:00:55.795 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND PING: ack=false bytes=1234
+09:00:55.796 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND PING: ack=true bytes=1234
+09:00:56.290 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND HEADERS: streamId=69 headers=GrpcHttp2ResponseHeaders[:status: 200, content-type: application/grpc, grpc-encoding: identity, grpc-accept-encoding: gzip] padding=0 endStream=false
+09:00:56.290 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=69 padding=0 endStream=false length=5 bytes=0000000000
+09:00:56.290 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND PING: ack=false bytes=1234
+09:00:56.291 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND HEADERS: streamId=69 headers=GrpcHttp2ResponseHeaders[grpc-status: 0] padding=0 endStream=true
+09:00:56.292 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND HEADERS: streamId=71 headers=GrpcHttp2OutboundHeaders[:authority: localhost:7001, :path: /maestro_android.MaestroDriver/deviceInfo, :method: POST, :scheme: http, content-type: application/grpc, te: trailers, user-agent: grpc-java-netty/1.50.2, grpc-accept-encoding: gzip, grpc-timeout: 119999m] streamDependency=0 weight=16 exclusive=false padding=0 endStream=false
+09:00:56.292 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND DATA: streamId=71 padding=0 endStream=true length=5 bytes=0000000000
+09:00:56.311 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND PING: ack=true bytes=1234
+09:00:56.311 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND PING: ack=false bytes=1234
+09:00:56.311 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND PING: ack=true bytes=1234
+09:00:56.315 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND HEADERS: streamId=71 headers=GrpcHttp2ResponseHeaders[:status: 200, content-type: application/grpc, grpc-encoding: identity, grpc-accept-encoding: gzip] padding=0 endStream=false
+09:00:56.315 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=71 padding=0 endStream=false length=11 bytes=000000000608b80810e012
+09:00:56.315 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND PING: ack=false bytes=1234
+09:00:56.316 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND HEADERS: streamId=71 headers=GrpcHttp2ResponseHeaders[grpc-status: 0] padding=0 endStream=true
+09:00:56.317 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND HEADERS: streamId=73 headers=GrpcHttp2OutboundHeaders[:authority: localhost:7001, :path: /maestro_android.MaestroDriver/viewHierarchy, :method: POST, :scheme: http, content-type: application/grpc, te: trailers, user-agent: grpc-java-netty/1.50.2, grpc-accept-encoding: gzip, grpc-timeout: 119999m] streamDependency=0 weight=16 exclusive=false padding=0 endStream=false
+09:00:56.317 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND DATA: streamId=73 padding=0 endStream=true length=5 bytes=0000000000
+09:00:56.322 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND PING: ack=true bytes=1234
+09:00:56.363 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND PING: ack=false bytes=1234
+09:00:56.364 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND PING: ack=true bytes=1234
+09:00:56.493 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND HEADERS: streamId=73 headers=GrpcHttp2ResponseHeaders[:status: 200, content-type: application/grpc, grpc-encoding: identity, grpc-accept-encoding: gzip] padding=0 endStream=false
+09:00:56.534 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=73 padding=0 endStream=false length=16384 bytes=000000739c0a98e7013c3f786d6c2076657273696f6e3d27312e302720656e636f64696e673d275554462d3827207374616e64616c6f6e653d2779657327203f...
+09:00:56.535 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND PING: ack=false bytes=1234
+09:00:56.536 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=73 padding=0 endStream=false length=13217 bytes=2070617373776f72643d2266616c7365222073656c65637465643d2266616c7365222076697369626c652d746f2d757365723d22747275652220626f756e6473...
+09:00:56.538 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND HEADERS: streamId=73 headers=GrpcHttp2ResponseHeaders[grpc-status: 0] padding=0 endStream=true
+09:00:56.539 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND PING: ack=true bytes=1234
+09:00:56.543 [ INFO] maestro.Maestro.tap-BUbHBYE: Refreshed element
+09:00:56.543 [ INFO] maestro.Maestro.hierarchyBasedTap-hbl3e4M: Tapping at (141, 2329) using hierarchy based logic for wait
+09:00:56.543 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+09:00:56.543 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+09:00:56.547 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND HEADERS: streamId=75 headers=GrpcHttp2OutboundHeaders[:authority: localhost:7001, :path: /maestro_android.MaestroDriver/screenshot, :method: POST, :scheme: http, content-type: application/grpc, te: trailers, user-agent: grpc-java-netty/1.50.2, grpc-accept-encoding: gzip, grpc-timeout: 119998m] streamDependency=0 weight=16 exclusive=false padding=0 endStream=false
+09:00:56.547 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND DATA: streamId=75 padding=0 endStream=true length=5 bytes=0000000000
+09:00:56.555 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND PING: ack=false bytes=1234
+09:00:56.555 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND PING: ack=true bytes=1234
+09:00:56.834 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND HEADERS: streamId=75 headers=GrpcHttp2ResponseHeaders[:status: 200, content-type: application/grpc, grpc-encoding: identity, grpc-accept-encoding: gzip] padding=0 endStream=false
+09:00:56.838 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=75 padding=0 endStream=false length=16384 bytes=0000057b510acdf61589504e470d0a1a0a0000000d4948445200000438000009600802000000e2781082000000017352474200aece1ce9000000037342495408...
+09:00:56.838 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND PING: ack=false bytes=1234
+09:00:56.838 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=75 padding=0 endStream=false length=16384 bytes=9df664a6285c7e7fc0e3f1783c3e23acf01445d9ed36bbdd9e9214255c07232c0800000000195eafcfeff7fbfd816030180c8670f402baa028ca6c3699cd66ab...
+09:00:56.838 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=75 padding=0 endStream=false length=16384 bytes=c3de1c4630ea7fe8bb53d018e2812116af6bdfd6a5aa7bc7a8d4f61435fc1e15586ec5f3fa30c5f519de9a63df661ddad57195ba8fb854e51b3f5633ef54f1d1...
+09:00:56.842 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=75 padding=0 endStream=false length=16384 bytes=f9f495571f3eef7c83916c13d9b8f3d63f4357e78e7becb2c8e28b39dd9bcac2c0606d3aef45e9d5bb4fafde7dcc50c5f03a531dbd7a0d024e6c278dc7d6ea3c...
+09:00:56.845 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=75 padding=0 endStream=false length=16384 bytes=e8c8a828b6cf0acfe9fdfdfdea35f80893846857f940c4820e7489b4a44d1775f6cc1997554a784458fd4f3ea951b756814205457fa451d378118be4ca9767f0...
+09:00:56.845 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=75 padding=0 endStream=false length=16384 bytes=95eaf66a47a5690b1cc6fcdd93545668bbc812f5454276e6a50adabdbe04419399da2e14a1eb02268df021bb52650b8389c84f06c226f65f58bf0a43886a9c57...
+09:00:56.845 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=75 padding=0 endStream=false length=16183 bytes=5a47a18c4296fa184b79253f12c4d25afdd7f2e537dff4295fd1a60b1688389d70ecdb7f71e79d5c22bfbe8ebedab8b7b7b7ee3c80b5d65a2f437524a4ca1828...
+09:00:56.845 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=75 padding=0 endStream=false length=16384 bytes=87d71b70286816c1ad7c79d7906461acb8bcf8920f7fc883c7fa9d2d31e6f360eeb3a964464c3c2c9ca0f42e255e666762684b711ccb7342cebea46b4d9eabef...
+09:00:56.845 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=75 padding=0 endStream=false length=16384 bytes=beee8abe7dfb00ffaef1fc096879a85d2139d0718d88c694f3460901a90350bf09b91dc113715eed14350c627c86d0c79113611e5332050a8440299e469916b3...
+09:00:56.846 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=75 padding=0 endStream=false length=16384 bytes=eb589d0c627545ec67fa3b8be27b08c3d008000b562c15b0d47e2ad1b4ea07819184a6c611fe00b15f6984be2b5b1b148d457410fbcf28da2796ec7523c182bb...
+09:00:56.846 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=75 padding=0 endStream=false length=16384 bytes=108474c038f4732a5c40f33e55f6171527845b29e834427e37d8fe8ece2fc87e4b183398affb3cbec3078f9d3c7e060072f286ae59fb98d16814c5e96cefdafc...
+09:00:56.846 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND WINDOW_UPDATE: streamId=0 windowSizeIncrement=532975
+09:00:56.846 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=75 padding=0 endStream=false length=16384 bytes=4094e42011f6adea15de5b32bc2338bfcaeb9cde15c15787b06b4bf8ab574829e97d3157ae94d05cd4dedeb14b6c172cbd5e171515a5d3696b6aeaf6ef3f3cac...
+09:00:56.846 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=75 padding=0 endStream=false length=16183 bytes=7a7a2525bcc08037fdfa77971c078b8e8ae3f3f9349abe8d8d95ec0d8b0a8b3e7dfa2c7590082a3131f1c2f26f694b4b73a9a08294515f820a00e8e9e96dd9b2...
+09:00:56.849 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=75 padding=0 endStream=false length=16384 bytes=511191637e18b968f95265f6a7af06cf1e3f9df9f3747b4787e9b3670c1e36c4d8d858ee65674f9eb972e93200ac58b3aa43974eb21730188ced7fee1c3f725c...
+09:00:56.849 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=75 padding=0 endStream=false length=16384 bytes=180000000000fc0e12150000000000f03b48540000000000c0ef2051010000000000bf8344050000000000fc0e12150000000000f03b48540000000000c0ef20...
+09:00:56.849 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=75 padding=0 endStream=false length=16384 bytes=4ec5e7903d1e554e75451249e1aa43f638648f459072258b5d34a5ba460000903d1054d28bc3d1e874badc6e8fd7eb9565455114221245519244b3d96cb55aec...
+09:00:56.850 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=75 padding=0 endStream=false length=16384 bytes=e637afbffe0e80dffef6170d3644a4a767bcf5d607cdd6569fdbed310c6fcb6fe25beee4c9d35eafd762b1b479a5f0f4f48c4d9bbe6adb737ff73bdf37aaa0a0...
+09:00:56.850 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=75 padding=0 endStream=false length=16384 bytes=87bf25100822228e2c59b2d4fe733ffdf4938103073878a1ccccccacac2c070b9bc964325bfd87269349a9547187f62bb97efd06110506566fd5aaa5ad328f1e...
+09:00:56.850 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=75 padding=0 endStream=false length=16183 bytes=bababaea3779c4d1e3952ba9a4a7dadb3bbff8e21bcda7317dc86432686ea9f4746567e74179e28f3efad3a4dfc2c6c6eacf7ffe3db45d2512c9c99367c46231...
+09:00:56.891 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=75 padding=0 endStream=false length=16384 bytes=b663c74ebdfcf25e1a0dad27080402814020b406da58cc7b2412496363f3e3c70d35358f61c2407b7b070000c7696cf6cf914e8686062aad14000011eac3e30d...
+09:00:56.892 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=75 padding=0 endStream=false length=16384 bytes=be03fdfb1f317efc45a1935eafaf654165d8b0216565e54ea7c3e974389d4ea7d3e970d8bffa6a6975b5ebd24bc78c18312cf151707bf7ee5fbf7ea3888c1c79...
+09:00:56.892 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=75 padding=0 endStream=false length=15793 bytes=8431d6cc51311354dab23e3662c450c38564c9ddc9f44f3ef9a8eb26d37741ee1254d6addb6874552597629abaf5da5c150a054571381c8adc5d93d1545bf5f5...
+09:00:56.892 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND HEADERS: streamId=75 headers=GrpcHttp2ResponseHeaders[grpc-status: 0] padding=0 endStream=true
+09:00:56.895 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND PING: ack=true bytes=1234
+09:00:56.964 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND HEADERS: streamId=77 headers=GrpcHttp2OutboundHeaders[:authority: localhost:7001, :path: /maestro_android.MaestroDriver/tap, :method: POST, :scheme: http, content-type: application/grpc, te: trailers, user-agent: grpc-java-netty/1.50.2, grpc-accept-encoding: gzip, grpc-timeout: 119999m] streamDependency=0 weight=16 exclusive=false padding=0 endStream=false
+09:00:56.965 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND DATA: streamId=77 padding=0 endStream=true length=11 bytes=0000000006088d01109912
+09:00:56.968 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND PING: ack=false bytes=1234
+09:00:56.969 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND PING: ack=true bytes=1234
+09:00:57.281 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND HEADERS: streamId=77 headers=GrpcHttp2ResponseHeaders[:status: 200, content-type: application/grpc, grpc-encoding: identity, grpc-accept-encoding: gzip] padding=0 endStream=false
+09:00:57.282 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=77 padding=0 endStream=false length=5 bytes=0000000000
+09:00:57.282 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND PING: ack=false bytes=1234
+09:00:57.282 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND HEADERS: streamId=77 headers=GrpcHttp2ResponseHeaders[grpc-status: 0] padding=0 endStream=true
+09:00:57.284 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND HEADERS: streamId=79 headers=GrpcHttp2OutboundHeaders[:authority: localhost:7001, :path: /maestro_android.MaestroDriver/deviceInfo, :method: POST, :scheme: http, content-type: application/grpc, te: trailers, user-agent: grpc-java-netty/1.50.2, grpc-accept-encoding: gzip, grpc-timeout: 119999m] streamDependency=0 weight=16 exclusive=false padding=0 endStream=false
+09:00:57.286 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND DATA: streamId=79 padding=0 endStream=true length=5 bytes=0000000000
+09:00:57.288 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND PING: ack=true bytes=1234
+09:00:57.375 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND PING: ack=false bytes=1234
+09:00:57.375 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND PING: ack=true bytes=1234
+09:00:57.377 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND HEADERS: streamId=79 headers=GrpcHttp2ResponseHeaders[:status: 200, content-type: application/grpc, grpc-encoding: identity, grpc-accept-encoding: gzip] padding=0 endStream=false
+09:00:57.377 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND DATA: streamId=79 padding=0 endStream=false length=11 bytes=000000000608b80810e012
+09:00:57.377 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND PING: ack=false bytes=1234
+09:00:57.378 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND HEADERS: streamId=79 headers=GrpcHttp2ResponseHeaders[grpc-status: 0] padding=0 endStream=true
+09:00:57.380 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND HEADERS: streamId=81 headers=GrpcHttp2OutboundHeaders[:authority: localhost:7001, :path: /maestro_android.MaestroDriver/viewHierarchy, :method: POST, :scheme: http, content-type: application/grpc, te: trailers, user-agent: grpc-java-netty/1.50.2, grpc-accept-encoding: gzip, grpc-timeout: 119999m] streamDependency=0 weight=16 exclusive=false padding=0 endStream=false
+09:00:57.380 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND DATA: streamId=81 padding=0 endStream=true length=5 bytes=0000000000
+09:00:57.440 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND PING: ack=true bytes=1234
+09:00:57.440 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] INBOUND PING: ack=false bytes=1234
+09:00:57.440 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x9b38309d, L:/127.0.0.1:38966 - R:localhost/127.0.0.1:7001] OUTBOUND PING: ack=true bytes=1234
+09:01:57.719 [ERROR] maestro.drivers.AndroidDriver.callViewHierarchy: Failed to get view hierarchy: Network closed for unknown reason
+io.grpc.StatusRuntimeException: UNAVAILABLE: Network closed for unknown reason
+	at io.grpc.stub.ClientCalls.toStatusRuntimeException(ClientCalls.java:275)
+	at io.grpc.stub.ClientCalls.getUnchecked(ClientCalls.java:256)
+	at io.grpc.stub.ClientCalls.blockingUnaryCall(ClientCalls.java:169)
+	at maestro_android.MaestroDriverGrpc$MaestroDriverBlockingStub.viewHierarchy(MaestroDriverGrpc.java:641)
+	at maestro.drivers.AndroidDriver.callViewHierarchy(AndroidDriver.kt:329)
+	at maestro.drivers.AndroidDriver.callViewHierarchy$default(AndroidDriver.kt:327)
+	at maestro.drivers.AndroidDriver.contentDescriptor(AndroidDriver.kt:293)
+	at maestro.ViewHierarchy$Companion.from-8JJjmZI(ViewHierarchy.kt:29)
+	at maestro.utils.ScreenshotUtils$Companion.viewHierarchy-c1iYVAs(ScreenshotUtils.kt:99)
+	at maestro.utils.ScreenshotUtils$Companion.waitForAppToSettle-OpTFbEc(ScreenshotUtils.kt:58)
+	at maestro.drivers.AndroidDriver.waitForAppToSettle-OpTFbEc(AndroidDriver.kt:635)
+	at maestro.drivers.AndroidDriver.waitForAppToSettle-5RpGHs4(AndroidDriver.kt:59)
+	at maestro.Maestro.waitForAppToSettle-5RpGHs4(Maestro.kt:477)
+	at maestro.Maestro.waitForAppToSettle-5RpGHs4$default(Maestro.kt:472)
+	at maestro.Maestro.hierarchyBasedTap-hbl3e4M(Maestro.kt:356)
+	at maestro.Maestro.performTap-hbl3e4M(Maestro.kt:284)
+	at maestro.Maestro.tap-BUbHBYE(Maestro.kt:197)
+	at maestro.orchestra.Orchestra.tapOnElement(Orchestra.kt:863)
+	at maestro.orchestra.Orchestra.executeCommand(Orchestra.kt:252)
+	at maestro.orchestra.Orchestra.executeCommands(Orchestra.kt:193)
+	at maestro.orchestra.Orchestra.runFlow(Orchestra.kt:127)
+	at maestro.cli.runner.TestSuiteInteractor.runFlow(TestSuiteInteractor.kt:233)
+	at maestro.cli.runner.TestSuiteInteractor.runTestSuite(TestSuiteInteractor.kt:91)
+	at maestro.cli.command.TestCommand.runMultipleFlows(TestCommand.kt:385)
+	at maestro.cli.command.TestCommand.access$runMultipleFlows(TestCommand.kt:63)
+	at maestro.cli.command.TestCommand$runShardSuite$2.invoke(TestCommand.kt:317)
+	at maestro.cli.command.TestCommand$runShardSuite$2.invoke(TestCommand.kt:297)
+	at maestro.cli.session.MaestroSessionManager.newSession(MaestroSessionManager.kt:102)
+	at maestro.cli.session.MaestroSessionManager.newSession$default(MaestroSessionManager.kt:52)
+	at maestro.cli.command.TestCommand.runShardSuite(TestCommand.kt:297)
+	at maestro.cli.command.TestCommand.access$runShardSuite(TestCommand.kt:63)
+	at maestro.cli.command.TestCommand$handleSessions$1$results$1$1.invokeSuspend(TestCommand.kt:265)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:104)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:111)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:99)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:585)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:802)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:706)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:693)
+09:01:58.722 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x860d17f8, L:/127.0.0.1:33520 - R:localhost/127.0.0.1:7001] OUTBOUND SETTINGS: ack=false settings={ENABLE_PUSH=0, MAX_CONCURRENT_STREAMS=0, INITIAL_WINDOW_SIZE=1048576, MAX_HEADER_LIST_SIZE=8192}
+09:01:58.722 [DEBUG] io.grpc.netty.NettyClientHandler.log: [id: 0x860d17f8, L:/127.0.0.1:33520 - R:localhost/127.0.0.1:7001] OUTBOUND WINDOW_UPDATE: streamId=0 windowSizeIncrement=983041
+09:03:58.797 [ERROR] maestro.drivers.AndroidDriver.callViewHierarchy: Timeout while fetching view hierarchy
+09:03:58.797 [ INFO] maestro.cli.runner.TestSuiteInteractor.invoke: Tap on "跳过引导" FAILED
+09:03:58.797 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+09:03:58.798 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+09:05:59.319 [ INFO] maestro.cli.runner.TestSuiteInteractor.invoke: Apply configuration RUNNING
+09:05:59.319 [ INFO] maestro.cli.runner.TestSuiteInteractor.invoke: Apply configuration COMPLETED
+09:05:59.319 [ INFO] maestro.cli.runner.TestSuiteInteractor.invoke: Launch app "dev.qwitch.app" with clear state RUNNING
+09:05:59.320 [ INFO] maestro.Maestro.clearAppState: Clearing app state dev.qwitch.app
+09:05:59.321 [ INFO] maestro.cli.runner.TestSuiteInteractor.invoke: Launch app "dev.qwitch.app" with clear state FAILED
+09:05:59.321 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+09:05:59.321 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+09:07:59.438 [ INFO] maestro.cli.runner.TestSuiteInteractor.invoke: Apply configuration RUNNING
+09:07:59.438 [ INFO] maestro.cli.runner.TestSuiteInteractor.invoke: Apply configuration COMPLETED
+09:07:59.438 [ INFO] maestro.cli.runner.TestSuiteInteractor.invoke: Launch app "dev.qwitch.app" with clear state RUNNING
+09:07:59.438 [ INFO] maestro.Maestro.clearAppState: Clearing app state dev.qwitch.app
+09:07:59.439 [ INFO] maestro.cli.runner.TestSuiteInteractor.invoke: Launch app "dev.qwitch.app" with clear state FAILED
+09:07:59.439 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+09:07:59.440 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+09:09:59.460 [ INFO] maestro.cli.runner.TestSuiteInteractor.invoke: Apply configuration RUNNING
+09:09:59.460 [ INFO] maestro.cli.runner.TestSuiteInteractor.invoke: Apply configuration COMPLETED
+09:09:59.460 [ INFO] maestro.cli.runner.TestSuiteInteractor.invoke: Launch app "dev.qwitch.app" with clear state RUNNING
+09:09:59.460 [ INFO] maestro.Maestro.clearAppState: Clearing app state dev.qwitch.app
+09:09:59.461 [ INFO] maestro.cli.runner.TestSuiteInteractor.invoke: Launch app "dev.qwitch.app" with clear state FAILED
+09:09:59.461 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+09:09:59.461 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+09:11:59.486 [ INFO] maestro.cli.runner.TestSuiteInteractor.invoke: Apply configuration RUNNING
+09:11:59.486 [ INFO] maestro.cli.runner.TestSuiteInteractor.invoke: Apply configuration COMPLETED
+09:11:59.486 [ INFO] maestro.cli.runner.TestSuiteInteractor.invoke: Launch app "dev.qwitch.app" with clear state RUNNING
+09:11:59.486 [ INFO] maestro.Maestro.clearAppState: Clearing app state dev.qwitch.app
+09:11:59.487 [ INFO] maestro.cli.runner.TestSuiteInteractor.invoke: Launch app "dev.qwitch.app" with clear state FAILED
+09:11:59.487 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+09:11:59.487 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+09:13:59.554 [ INFO] maestro.cli.runner.TestSuiteInteractor.invoke: Apply configuration RUNNING
+09:13:59.555 [ INFO] maestro.cli.runner.TestSuiteInteractor.invoke: Apply configuration COMPLETED
+09:13:59.555 [ INFO] maestro.cli.runner.TestSuiteInteractor.invoke: Launch app "dev.qwitch.app" with clear state RUNNING
+09:13:59.555 [ INFO] maestro.Maestro.clearAppState: Clearing app state dev.qwitch.app
+09:13:59.556 [ INFO] maestro.cli.runner.TestSuiteInteractor.invoke: Launch app "dev.qwitch.app" with clear state FAILED
+09:13:59.556 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+09:13:59.556 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+09:15:59.590 [ INFO] maestro.cli.runner.TestSuiteInteractor.invoke: Apply configuration RUNNING
+09:15:59.590 [ INFO] maestro.cli.runner.TestSuiteInteractor.invoke: Apply configuration COMPLETED
+09:15:59.590 [ INFO] maestro.cli.runner.TestSuiteInteractor.invoke: Launch app "dev.qwitch.app" with clear state RUNNING
+09:15:59.590 [ INFO] maestro.Maestro.clearAppState: Clearing app state dev.qwitch.app
+09:15:59.591 [ INFO] maestro.cli.runner.TestSuiteInteractor.invoke: Launch app "dev.qwitch.app" with clear state FAILED
+09:15:59.591 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+09:15:59.592 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
