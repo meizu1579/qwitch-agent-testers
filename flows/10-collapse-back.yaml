@@ -1,0 +1,50 @@
+# 10 首页折叠 + 根页返回拦截（0.12.4 体验回归）：
+# 网关总览可折叠/展开且不跳变（截图判读）；根页按返回不退桌面，
+# Toast「再滑一次退出」；账号页标题精简为「账号」。
+appId: dev.qwitch.app
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "Skip setup|跳过引导|网关总览"
+    timeout: 60000
+- runFlow:
+    when:
+      visible: "Skip setup"
+    commands:
+      - tapOn: "简"
+      - extendedWaitUntil:
+          visible: "跳过引导"
+          timeout: 15000
+- runFlow:
+    when:
+      visible: "跳过引导"
+    commands:
+      # 坐标点击绕 hierarchyBasedTap 挂死（Run #7/#10 同卡点）；按钮在底部栏左下
+      - tapOn:
+          point: "13%,96%"
+- runFlow:
+    when:
+      visible: "跳过引导"
+    commands:
+      - tapOn:
+          point: "13%,96%"
+- extendedWaitUntil:
+    visible: "网关总览"
+    timeout: 30000
+- takeScreenshot: screenshots/10-home-expanded
+# 折叠网关总览再展开
+- tapOn: "网关总览"
+- waitForAnimationToEnd
+- takeScreenshot: screenshots/10-gateway-collapsed
+- tapOn: "网关总览"
+- waitForAnimationToEnd
+- assertVisible: "网关地址|局域网地址"
+- takeScreenshot: screenshots/10-gateway-expanded
+# 根页返回：拦截不退桌面，提示再滑一次
+- pressKey: Back
+- extendedWaitUntil:
+    visible: "再滑一次退出"
+    timeout: 10000
+- assertVisible: "网关总览"
+- takeScreenshot: screenshots/10-root-back-intercepted

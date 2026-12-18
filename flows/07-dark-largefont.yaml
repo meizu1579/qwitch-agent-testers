@@ -30,9 +30,15 @@ appId: dev.qwitch.app
       visible: "跳过引导"
     commands:
       - takeScreenshot: screenshots/07-dark-largefont-onboarding
+      # 坐标点击绕 hierarchyBasedTap 挂死（Run #7/#10 同卡点）；按钮在底部栏左下
       - tapOn:
-          text: "跳过引导"
-          waitToSettleTimeoutMs: 3000
+          point: "13%,96%"
+- runFlow:
+    when:
+      visible: "跳过引导"
+    commands:
+      - tapOn:
+          point: "13%,96%"
 - extendedWaitUntil:
     visible: "网关总览"
     timeout: 30000
