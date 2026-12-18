@@ -24,7 +24,9 @@ appId: dev.qwitch.app
 - assertVisible: "把散落的 AI 订阅，接进一个本机工作台"
 - assertVisible: "跳过引导"
 - takeScreenshot: screenshots/01-launch-onboarding
-- tapOn: "跳过引导"
+- tapOn:
+          text: "跳过引导"
+          waitToSettleTimeoutMs: 3000
 - extendedWaitUntil:
     visible: "网关总览"
     timeout: 30000

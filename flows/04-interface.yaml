@@ -28,7 +28,9 @@ appId: dev.qwitch.app
     when:
       visible: "跳过引导"
     commands:
-      - tapOn: "跳过引导"
+      - tapOn:
+          text: "跳过引导"
+          waitToSettleTimeoutMs: 3000
 - extendedWaitUntil:
     visible: "网关总览"
     timeout: 30000

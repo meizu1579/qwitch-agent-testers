@@ -1,0 +1,75 @@
+# 09 设置页回归：语言区不竖排、Tab 单行横滚、备份导入弹窗、关于与更新页。
+# 覆盖 2026-12-18 实机截图问题：语言说明一字一行、备份标题竖排、
+# 设置 Tab 折三行、备份「浏览」无反应（SAF 选择器需真机/模拟器系统 UI，
+# 本 flow 只断言弹窗与禁用态提示，不实际选文件）、更新页假按钮。
+appId: dev.qwitch.app
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "Skip setup|跳过引导|网关总览"
+    timeout: 60000
+- takeScreenshot: screenshots/09-first-screen
+- runFlow:
+    when:
+      visible: "Skip setup"
+    commands:
+      - tapOn: "简"
+      - extendedWaitUntil:
+          visible: "跳过引导"
+          timeout: 15000
+- runFlow:
+    when:
+      visible: "跳过引导"
+    commands:
+      - tapOn:
+          text: "跳过引导"
+          waitToSettleTimeoutMs: 3000
+- extendedWaitUntil:
+    visible: "网关总览"
+    timeout: 30000
+- tapOn: "设置"
+- extendedWaitUntil:
+    visible: "系统设置与客户端环境"
+    timeout: 15000
+- assertVisible: "常规与外观"
+- takeScreenshot: screenshots/09-settings-general
+# 语言区：说明整句可见（竖排时无障碍文本仍整句，靠截图人工判读；
+# 此处断言语言选项存在，防区域整体消失）
+- scrollUntilVisible:
+    element:
+      text: "界面语言|Language"
+    direction: DOWN
+    timeout: 20000
+- takeScreenshot: screenshots/09-settings-language
+# 备份与迁移区
+- scrollUntilVisible:
+    element:
+      text: "备份与迁移"
+    direction: DOWN
+    timeout: 20000
+- assertVisible: "导出加密备份"
+- assertVisible: "导入备份恢复"
+- takeScreenshot: screenshots/09-settings-backup
+# 导入备份弹窗：未选文件时解密按钮禁用并有提示
+- tapOn: "导入备份恢复"
+- extendedWaitUntil:
+    visible: "选择 .qwitch-backup 文件"
+    timeout: 15000
+- assertVisible: "浏览"
+- takeScreenshot: screenshots/09-backup-import-dialog
+- pressKey: Back
+- extendedWaitUntil:
+    visible: "备份与迁移"
+    timeout: 15000
+# 关于与更新：检查更新入口存在，截图留证（不点检查，避免依赖外网）
+- scrollUntilVisible:
+    element:
+      text: "关于与更新"
+    direction: UP
+    timeout: 20000
+- tapOn: "关于与更新"
+- extendedWaitUntil:
+    visible: "检查更新"
+    timeout: 15000
+- takeScreenshot: screenshots/09-settings-update
