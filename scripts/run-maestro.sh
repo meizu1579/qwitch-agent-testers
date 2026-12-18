@@ -32,7 +32,8 @@ adb shell pm grant "$APP_ID" android.permission.POST_NOTIFICATIONS || true
 echo "== Pinning app locale to zh-CN =="
 # Qwitch 界面语言默认跟随系统；模拟器默认 en-US 会让全部中文文案断言失效。
 # Android 13+ 的 per-app locale 是最稳的钉法；system_locales 作为补充。
-# 若首跑 01 截图仍是英文，说明 WebView 语言没跟上，需改走应用内语言设置。
+# Run #3 已证实 WebView i18n 不吃 per-app locale（英文引导页）；flows 已改为
+# 首启点「简」切中文，此处钉语言仅作无害兜底。
 adb shell cmd locale set-app-locales "$APP_ID" --locales zh-CN || true
 adb shell settings put system system_locales zh-CN || true
 
