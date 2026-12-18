@@ -4,7 +4,7 @@
 # 本地连着模拟器/真机时也可直接跑：bash scripts/run-maestro.sh normal
 #
 # suite:
-#   normal         flows 01-06 + 08 + 09（浅色、默认字号）
+#   normal         flows 01-06 + 08 + 09 + 10（浅色、默认字号）
 #   dark-largefont flow 07（预设系统深色 + font_scale 1.3 后截图各页）
 set -u
 
@@ -13,6 +13,44 @@ APP_ID="${APP_ID:-dev.qwitch.app}"
 APK_PATH="${APK_PATH:-app.apk}"
 
 mkdir -p screenshots maestro-debug
+
+# --- Run #10 教训：driver 挂死后 timeout 240 杀不掉、后续 flow 连接阶段全挂；
+# dark job 还撞 Pixel Launcher ANR。以下三件套：等 launcher 就绪、关 ANR、
+# flow 间强杀 driver 残留。---
+wait_launcher() {
+  for _ in $(seq 1 30); do
+    [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ] && break
+    sleep 2
+  done
+  adb shell input keyevent 82 >/dev/null 2>&1 || true  # 解锁/唤醒
+  for _ in $(seq 1 15); do
+    adb shell dumpsys window windows 2>/dev/null | grep -qi "launcher" && break
+    sleep 2
+  done
+}
+dismiss_anr() {
+  # uiautomator dump 找 ANR 弹窗 Wait/等待 按钮坐标并点击；无弹窗则无操作
+  adb shell uiautomator dump /sdcard/window_dump.xml >/dev/null 2>&1 || return 0
+  local bounds
+  bounds=$(adb shell cat /sdcard/window_dump.xml 2>/dev/null | tr '>' '\n' | grep -iE 'text="(Wait|等待)"' | grep -oE 'bounds="\[[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+\]"' | head -1)
+  if [ -n "$bounds" ]; then
+    echo "== ANR dialog detected, tapping Wait ($bounds) =="
+    local nums x1 y1 x2 y2
+    nums=$(echo "$bounds" | grep -oE '[0-9]+')
+    x1=$(echo "$nums" | sed -n 1p); y1=$(echo "$nums" | sed -n 2p)
+    x2=$(echo "$nums" | sed -n 3p); y2=$(echo "$nums" | sed -n 4p)
+    adb shell input tap $(( (x1+x2)/2 )) $(( (y1+y2)/2 )) || true
+    sleep 3
+  fi
+}
+cleanup_driver() {
+  # 强杀 host 侧 maestro/java 残留 + 设备侧 driver 包，重启 uiautomator 通道
+  pkill -9 -f "maestro" 2>/dev/null || true
+  adb shell am force-stop dev.mobile.maestro 2>/dev/null || true
+  adb shell am force-stop dev.mobile.maestro.test 2>/dev/null || true
+  adb shell am force-stop "$APP_ID" 2>/dev/null || true
+  adb shell cmd appops set dev.mobile.maestro RUN_IN_BACKGROUND allow 2>/dev/null || true
+}
 
 echo "== Waiting for device =="
 adb wait-for-device
@@ -54,6 +92,8 @@ adb shell settings put global transition_animation_scale 0 || true
 adb shell settings put global animator_duration_scale 0 || true
 
 adb logcat -c || true
+wait_launcher
+dismiss_anr
 
 case "$SUITE" in
   normal)
@@ -66,6 +106,7 @@ case "$SUITE" in
       flows/06-import-fake-token.yaml
       flows/08-back.yaml
       flows/09-settings-backup-update.yaml
+      flows/10-collapse-back.yaml
     )
     ;;
   dark-largefont)
@@ -87,12 +128,14 @@ RC=0
 for flow in "${FLOWS[@]}"; do
   name="$(basename "$flow" .yaml)"
   echo "== Flow $name =="
-  timeout 240 maestro test --format junit --output "maestro-report-$name.xml" "$flow"
+  timeout -k 10 240 maestro test --format junit --output "maestro-report-$name.xml" "$flow"
   frc=$?
   echo "$name rc=$frc" >> maestro-summary.txt
   if [ "$frc" -ne 0 ]; then RC=1; fi
-  # driver 失联后给模拟器喘息并清掉残留 driver 进程
-  adb shell am force-stop "$APP_ID" || true
+  # driver 失联后强杀残留（host java + 设备 driver 包）并关可能出现的 ANR，
+  # 下一条 flow 以全新 driver 连接（Run #10：不清理则连接阶段全挂死）
+  cleanup_driver
+  dismiss_anr
   sleep 2
 done
 cp "maestro-report-$(basename "${FLOWS[0]}" .yaml).xml" maestro-report.xml 2>/dev/null || true
