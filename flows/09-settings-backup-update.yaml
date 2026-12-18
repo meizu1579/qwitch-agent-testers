@@ -4,36 +4,14 @@
 # 本 flow 只断言弹窗与禁用态提示，不实际选文件）、更新页假按钮。
 appId: dev.qwitch.app
 ---
-- launchApp:
-    clearState: true
-- extendedWaitUntil:
-    visible: "Skip setup|跳过引导|网关总览"
-    timeout: 60000
-- takeScreenshot: screenshots/09-first-screen
-- runFlow:
-    when:
-      visible: "Skip setup"
-    commands:
-      - tapOn: "简"
-      - extendedWaitUntil:
-          visible: "跳过引导"
-          timeout: 15000
-- runFlow:
-    when:
-      visible: "跳过引导"
-    commands:
-      # 坐标点击绕 hierarchyBasedTap 挂死（Run #7/#10 同卡点）；按钮在底部栏左下
-      - tapOn:
-          point: "13%,96%"
-- runFlow:
-    when:
-      visible: "跳过引导"
-    commands:
-      - tapOn:
-          point: "13%,96%"
+- launchApp
+# 引导/语言已由 scripts/run-maestro.sh 脚本层 adb 预置（点「简」+「跳过引导」，
+# localStorage 标记 qwitch.onboarding.completed.v1 / qwitch.locale 持久化）；
+# flow 内不再 clearState、不再 tap 跳过——Maestro tapOn（含坐标）走
+# hierarchyBasedTap，进主界面后 viewHierarchy 永不返回（Run #14 根因）。
 - extendedWaitUntil:
     visible: "网关总览"
-    timeout: 30000
+    timeout: 60000
 - tapOn: "设置"
 - extendedWaitUntil:
     visible: "系统设置与客户端环境"
