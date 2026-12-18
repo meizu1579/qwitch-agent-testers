@@ -115,6 +115,7 @@ jobs:
             maestro-debug/
             maestro-report.xml
             logcat.txt
+            results/
           if-no-files-found: warn
           retention-days: 14
 
@@ -141,6 +142,8 @@ jobs:
             mkdir -p "$DEST"
             cp -r screenshots maestro-debug "$DEST/" 2>/dev/null || true
             cp maestro-report.xml logcat.txt "$DEST/" 2>/dev/null || true
+            # results/ 含 seed-main-hierarchy.xml 等逐 flow 同步证据（Run #16 未发布回收不到）
+            cp -r results "$DEST/" 2>/dev/null || true
             echo "suite=$SUITE run=${{ github.run_id }} attempt=${{ github.run_attempt }} sha=${{ github.sha }}" > "$DEST/meta.txt"
             cd /tmp/results-wt
             git add -A
