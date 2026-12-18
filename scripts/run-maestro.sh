@@ -86,6 +86,44 @@ sync_results() {
   cp "$RESULTS_DIR/logcat.txt" logcat.txt 2>/dev/null || true
 }
 
+app_foreground() {
+  # 校验 App 是否在前台：mCurrentFocus / topResumedActivity 含包名
+  timeout -k 5 15 adb shell dumpsys window windows 2>/dev/null | grep -E "mCurrentFocus|mFocusedApp" | grep -q "$APP_ID" && return 0
+  timeout -k 5 15 adb shell dumpsys activity activities 2>/dev/null | grep -E "topResumedActivity|mResumedActivity" | grep -q "$APP_ID"
+}
+launch_app_foreground() {
+  # Run #16：normal seed 三张截图全是 Launcher ANR，App 未到前台，
+  # 坐标点击全打在桌面。启动后处理 ANR 并校验前台，失败重试最多 3 次。
+  local attempt i
+  for attempt in 1 2 3; do
+    dismiss_anr
+    timeout -k 5 30 adb shell monkey -p "$APP_ID" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1 || true
+    for i in $(seq 1 15); do
+      sleep 2
+      if app_foreground; then
+        echo "== App foreground OK (attempt $attempt) =="
+        return 0
+      fi
+      # ANR 弹窗可能在启动后才弹，挡住前台切换
+      [ "$i" = 5 ] || [ "$i" = 10 ] && dismiss_anr
+    done
+    echo "::warning::App not foreground after attempt $attempt, retrying"
+    timeout -k 5 15 adb shell am force-stop "$APP_ID" 2>/dev/null || true
+    sleep 2
+  done
+  echo "::warning::App never reached foreground after 3 attempts (seed taps may miss)"
+  return 1
+}
+screencap_retry() {
+  # Run #16 dark seed-main 为空文件：截图失败重试一次
+  local out="$1"
+  timeout -k 5 20 adb exec-out screencap -p > "$out" 2>/dev/null || true
+  if [ ! -s "$out" ]; then
+    sleep 2
+    timeout -k 5 20 adb exec-out screencap -p > "$out" 2>/dev/null || true
+  fi
+}
+
 seed_onboarding_done() {
   # Run #14 根因：Maestro tapOn（含坐标 point）走 hierarchyBasedTap，
   # 跳过引导进主界面后 viewHierarchy 永不返回，flow/失败截图/清理全挂。
@@ -93,35 +131,44 @@ seed_onboarding_done() {
   # （localStorage qwitch.locale=zh-CN），再点「跳过引导」
   # （qwitch.onboarding.completed.v1=1，见源码 onboardingPresets.ts），
   # 两标记持久化，flows 不再 clearState、直达主界面。
-  # 坐标据 Run #14 引导截图：简≈(78%,7.5%)，跳过≈(13%,96%)。
+  # 坐标据 Run #14/#16 引导截图：简≈(78%,7.5%)，跳过≈(13%,95.5%)
+  # （Run #16 dark 用 96% 未生效，按钮中心约 95.5%，96% 疑落手势区）。
   echo "== Seeding onboarding-done + zh-CN via adb taps =="
+  dismiss_anr
   timeout -k 5 30 adb shell pm clear "$APP_ID" >/dev/null 2>&1 || true
-  timeout -k 5 30 adb shell monkey -p "$APP_ID" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1 || true
-  sleep 20
+  launch_app_foreground || true
+  sleep 10  # WebView 首屏渲染
   local size w h
   size=$(timeout -k 5 15 adb shell wm size 2>/dev/null | grep -oE '[0-9]+x[0-9]+' | tail -1)
   w=${size%x*}; h=${size#*x}
   [ -n "$w" ] && [ -n "$h" ] || { w=1080; h=2400; }
   echo "== Seed screen ${w}x${h} =="
-  timeout -k 5 20 adb exec-out screencap -p > screenshots/00-seed-onboarding-first.png 2>/dev/null || true
+  screencap_retry screenshots/00-seed-onboarding-first.png
+  dismiss_anr
   timeout -k 5 15 adb shell input tap $(( w*78/100 )) $(( h*75/1000 )) || true
   sleep 3
-  timeout -k 5 20 adb exec-out screencap -p > screenshots/00-seed-onboarding-zh.png 2>/dev/null || true
-  timeout -k 5 15 adb shell input tap $(( w*13/100 )) $(( h*96/100 )) || true
-  sleep 8
-  timeout -k 5 20 adb exec-out screencap -p > screenshots/00-seed-main.png 2>/dev/null || true
-  # 诊断：主界面 uiautomator dump 是否返回、是否含网关总览（区分
-  # 「仅转场挂」与「主界面 hierarchy 必挂」），结果进 results 供回收判读。
-  if timeout -k 5 25 adb shell uiautomator dump /sdcard/seed_dump.xml >/dev/null 2>&1; then
-    timeout -k 5 15 adb shell cat /sdcard/seed_dump.xml > "$RESULTS_DIR/seed-main-hierarchy.xml" 2>/dev/null || true
-    if grep -q "网关总览" "$RESULTS_DIR/seed-main-hierarchy.xml" 2>/dev/null; then
-      echo "== Seed OK: main hierarchy returned, contains 网关总览 =="
+  screencap_retry screenshots/00-seed-onboarding-zh.png
+  # 跳过引导：点击后截图+hierarchy 校验进主界面，未进则换 y 再点一次
+  local skip_y
+  for skip_y in 955 945; do
+    dismiss_anr
+    timeout -k 5 15 adb shell input tap $(( w*13/100 )) $(( h*skip_y/1000 )) || true
+    sleep 8
+    screencap_retry screenshots/00-seed-main.png
+    # 诊断：主界面 uiautomator dump 是否返回、是否含网关总览（区分
+    # 「仅转场挂」与「主界面 hierarchy 必挂」），结果进 results 供回收判读。
+    if timeout -k 5 25 adb shell uiautomator dump /sdcard/seed_dump.xml >/dev/null 2>&1; then
+      timeout -k 5 15 adb shell cat /sdcard/seed_dump.xml > "$RESULTS_DIR/seed-main-hierarchy.xml" 2>/dev/null || true
+      if grep -q "网关总览" "$RESULTS_DIR/seed-main-hierarchy.xml" 2>/dev/null; then
+        echo "== Seed OK: main hierarchy returned, contains 网关总览 (skip_y=${skip_y}/1000) =="
+        break
+      fi
+      echo "::warning::Seed dump returned but no 网关总览 at skip_y=${skip_y}/1000, retrying tap"
     else
-      echo "::warning::Seed dump returned but no 网关总览 (see screenshots/00-seed-main.png)"
+      echo "::warning::Seed uiautomator dump timed out on main UI (hierarchy may hang there too)"
+      break
     fi
-  else
-    echo "::warning::Seed uiautomator dump timed out on main UI (hierarchy may hang there too)"
-  fi
+  done
   timeout -k 5 15 adb shell am force-stop "$APP_ID" 2>/dev/null || true
   # pm clear 重置了运行时权限，补回通知权限免弹窗挡断言
   timeout -k 5 15 adb shell pm grant "$APP_ID" android.permission.POST_NOTIFICATIONS 2>/dev/null || true
