@@ -31,16 +31,16 @@ wait_launcher() {
 }
 dismiss_anr() {
   # uiautomator dump 找 ANR 弹窗 Wait/等待 按钮坐标并点击；无弹窗则无操作
-  adb shell uiautomator dump /sdcard/window_dump.xml >/dev/null 2>&1 || return 0
+  timeout -k 5 20 adb shell uiautomator dump /sdcard/window_dump.xml >/dev/null 2>&1 || return 0
   local bounds
-  bounds=$(adb shell cat /sdcard/window_dump.xml 2>/dev/null | tr '>' '\n' | grep -iE 'text="(Wait|等待)"' | grep -oE 'bounds="\[[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+\]"' | head -1)
+  bounds=$(timeout -k 5 15 adb shell cat /sdcard/window_dump.xml 2>/dev/null | tr '>' '\n' | grep -iE 'text="(Wait|等待)"' | grep -oE 'bounds="\[[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+\]"' | head -1)
   if [ -n "$bounds" ]; then
     echo "== ANR dialog detected, tapping Wait ($bounds) =="
     local nums x1 y1 x2 y2
     nums=$(echo "$bounds" | grep -oE '[0-9]+')
     x1=$(echo "$nums" | sed -n 1p); y1=$(echo "$nums" | sed -n 2p)
     x2=$(echo "$nums" | sed -n 3p); y2=$(echo "$nums" | sed -n 4p)
-    adb shell input tap $(( (x1+x2)/2 )) $(( (y1+y2)/2 )) || true
+    timeout -k 5 15 adb shell input tap $(( (x1+x2)/2 )) $(( (y1+y2)/2 )) || true
     sleep 3
   fi
 }
@@ -67,10 +67,10 @@ cleanup_driver() {
         ;;
     esac
   done
-  adb shell am force-stop dev.mobile.maestro 2>/dev/null || true
-  adb shell am force-stop dev.mobile.maestro.test 2>/dev/null || true
-  adb shell am force-stop "$APP_ID" 2>/dev/null || true
-  adb shell cmd appops set dev.mobile.maestro RUN_IN_BACKGROUND allow 2>/dev/null || true
+  timeout -k 5 15 adb shell am force-stop dev.mobile.maestro 2>/dev/null || true
+  timeout -k 5 15 adb shell am force-stop dev.mobile.maestro.test 2>/dev/null || true
+  timeout -k 5 15 adb shell am force-stop "$APP_ID" 2>/dev/null || true
+  timeout -k 5 15 adb shell cmd appops set dev.mobile.maestro RUN_IN_BACKGROUND allow 2>/dev/null || true
 }
 sync_results() {
   # 每条 flow 后即时同步 JUnit/截图/debug/summary 到 results 目录，
@@ -82,8 +82,50 @@ sync_results() {
     cp -r "$HOME/.maestro/tests/." maestro-debug/ 2>/dev/null || true
     cp -r "$HOME/.maestro/tests/." "$RESULTS_DIR/maestro-debug/" 2>/dev/null || true
   fi
-  adb logcat -d -t 3000 > "$RESULTS_DIR/logcat.txt" 2>/dev/null || true
+  timeout -k 5 20 adb logcat -d -t 3000 > "$RESULTS_DIR/logcat.txt" 2>/dev/null || true
   cp "$RESULTS_DIR/logcat.txt" logcat.txt 2>/dev/null || true
+}
+
+seed_onboarding_done() {
+  # Run #14 根因：Maestro tapOn（含坐标 point）走 hierarchyBasedTap，
+  # 跳过引导进主界面后 viewHierarchy 永不返回，flow/失败截图/清理全挂。
+  # 改脚本层 adb input tap 预置：pm clear 后首启，坐标点「简」切中文
+  # （localStorage qwitch.locale=zh-CN），再点「跳过引导」
+  # （qwitch.onboarding.completed.v1=1，见源码 onboardingPresets.ts），
+  # 两标记持久化，flows 不再 clearState、直达主界面。
+  # 坐标据 Run #14 引导截图：简≈(78%,7.5%)，跳过≈(13%,96%)。
+  echo "== Seeding onboarding-done + zh-CN via adb taps =="
+  timeout -k 5 30 adb shell pm clear "$APP_ID" >/dev/null 2>&1 || true
+  timeout -k 5 30 adb shell monkey -p "$APP_ID" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1 || true
+  sleep 20
+  local size w h
+  size=$(timeout -k 5 15 adb shell wm size 2>/dev/null | grep -oE '[0-9]+x[0-9]+' | tail -1)
+  w=${size%x*}; h=${size#*x}
+  [ -n "$w" ] && [ -n "$h" ] || { w=1080; h=2400; }
+  echo "== Seed screen ${w}x${h} =="
+  timeout -k 5 20 adb exec-out screencap -p > screenshots/00-seed-onboarding-first.png 2>/dev/null || true
+  timeout -k 5 15 adb shell input tap $(( w*78/100 )) $(( h*75/1000 )) || true
+  sleep 3
+  timeout -k 5 20 adb exec-out screencap -p > screenshots/00-seed-onboarding-zh.png 2>/dev/null || true
+  timeout -k 5 15 adb shell input tap $(( w*13/100 )) $(( h*96/100 )) || true
+  sleep 8
+  timeout -k 5 20 adb exec-out screencap -p > screenshots/00-seed-main.png 2>/dev/null || true
+  # 诊断：主界面 uiautomator dump 是否返回、是否含网关总览（区分
+  # 「仅转场挂」与「主界面 hierarchy 必挂」），结果进 results 供回收判读。
+  if timeout -k 5 25 adb shell uiautomator dump /sdcard/seed_dump.xml >/dev/null 2>&1; then
+    timeout -k 5 15 adb shell cat /sdcard/seed_dump.xml > "$RESULTS_DIR/seed-main-hierarchy.xml" 2>/dev/null || true
+    if grep -q "网关总览" "$RESULTS_DIR/seed-main-hierarchy.xml" 2>/dev/null; then
+      echo "== Seed OK: main hierarchy returned, contains 网关总览 =="
+    else
+      echo "::warning::Seed dump returned but no 网关总览 (see screenshots/00-seed-main.png)"
+    fi
+  else
+    echo "::warning::Seed uiautomator dump timed out on main UI (hierarchy may hang there too)"
+  fi
+  timeout -k 5 15 adb shell am force-stop "$APP_ID" 2>/dev/null || true
+  # pm clear 重置了运行时权限，补回通知权限免弹窗挡断言
+  timeout -k 5 15 adb shell pm grant "$APP_ID" android.permission.POST_NOTIFICATIONS 2>/dev/null || true
+  sync_results
 }
 
 echo "== Waiting for device =="
@@ -128,6 +170,7 @@ adb shell settings put global animator_duration_scale 0 || true
 adb logcat -c || true
 wait_launcher
 dismiss_anr
+seed_onboarding_done
 
 case "$SUITE" in
   normal)
@@ -162,17 +205,22 @@ RC=0
 for flow in "${FLOWS[@]}"; do
   name="$(basename "$flow" .yaml)"
   echo "== Flow $name =="
-  timeout -k 10 240 maestro test --format junit --output "maestro-report-$name.xml" "$flow"
+  timeout -k 10 180 maestro test --format junit --output "maestro-report-$name.xml" "$flow"
   frc=$?
   echo "$name rc=$frc" >> maestro-summary.txt
   if [ "$frc" -ne 0 ]; then RC=1; fi
+  # maestro 被硬超时强杀时不写 JUnit：补占位失败报告，证据链不断
+  if [ ! -s "maestro-report-$name.xml" ]; then
+    printf '<testsuites><testsuite name="%s" tests="1" failures="1"><testcase name="%s"><failure message="maestro rc=%s (timeout/killed, no JUnit produced)"/></testcase></testsuite></testsuites>\n' "$name" "$name" "$frc" > "maestro-report-$name.xml"
+  fi
   # 即时同步本条结果（在 cleanup 之前），防后续挂死丢已完成 flow 的证据
   cp "maestro-report-$name.xml" maestro-report.xml 2>/dev/null || true
-  sync_results
+  sync_results  # 内含 adb 已逐条 timeout 包裹
   # driver 失联后强杀残留（host java + 设备 driver 包）并关可能出现的 ANR，
   # 下一条 flow 以全新 driver 连接（Run #10：不清理则连接阶段全挂死）
-  cleanup_driver
-  dismiss_anr
+  # 清理段同样硬超时：Run #14 单 flow job 跑满 45 分钟即清理段挂起所致
+  cleanup_driver  # 内含 adb 已逐条 timeout 包裹
+dismiss_anr
   sleep 2
 done
 cp "maestro-report-$(basename "${FLOWS[0]}" .yaml).xml" maestro-report.xml 2>/dev/null || true
@@ -183,9 +231,9 @@ echo "== Collecting debug output (maestro exit code: $RC) =="
 if [ -d "$HOME/.maestro/tests" ]; then
   cp -r "$HOME/.maestro/tests/." maestro-debug/ 2>/dev/null || true
 fi
-adb shell dumpsys activity top > maestro-debug/activity-top.txt 2>/dev/null || true
+timeout -k 5 20 adb shell dumpsys activity top > maestro-debug/activity-top.txt 2>/dev/null || true
 # logcat 尾部：崩溃/WebView 报错现场
-adb logcat -d -t 3000 > logcat.txt 2>/dev/null || true
+timeout -k 5 20 adb logcat -d -t 3000 > logcat.txt 2>/dev/null || true
 sync_results
 ls -la screenshots/ maestro-debug/ "$RESULTS_DIR/" 2>/dev/null || true
 
