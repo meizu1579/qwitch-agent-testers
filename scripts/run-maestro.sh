@@ -124,16 +124,38 @@ screencap_retry() {
   fi
 }
 
+dump_ui() {
+  # uiautomator dump 到本地文件 $1；成功且非空返回 0。引导页 hierarchy
+  # 可正常返回（Maestro 首断言曾通过），主界面可能挂——调用方须容忍超时。
+  timeout -k 5 25 adb shell uiautomator dump /sdcard/seed_dump.xml >/dev/null 2>&1 || return 1
+  timeout -k 5 15 adb shell cat /sdcard/seed_dump.xml > "$1" 2>/dev/null || return 1
+  [ -s "$1" ]
+}
+tap_text_center() {
+  # 在 dump 文件 $2 中找 text="$1" 节点 bounds 并点中心；找不到返回 1。
+  # Run #18：固定坐标 (13%,95.5%/94.5%) 两点均未命中跳过按钮热区，
+  # 改按真实 bounds 点击，坐标只作兜底扫点。
+  local text="$1" file="$2" bounds nums x1 y1 x2 y2
+  bounds=$(tr '>' '\n' < "$file" | grep -F "text=\"$text\"" | grep -oE 'bounds="\[[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+\]"' | head -1)
+  [ -n "$bounds" ] || return 1
+  nums=$(echo "$bounds" | grep -oE '[0-9]+')
+  x1=$(echo "$nums" | sed -n 1p); y1=$(echo "$nums" | sed -n 2p)
+  x2=$(echo "$nums" | sed -n 3p); y2=$(echo "$nums" | sed -n 4p)
+  echo "== Tapping '$text' center $(( (x1+x2)/2 )),$(( (y1+y2)/2 )) bounds=$bounds =="
+  timeout -k 5 15 adb shell input tap $(( (x1+x2)/2 )) $(( (y1+y2)/2 ))
+}
 seed_onboarding_done() {
   # Run #14 根因：Maestro tapOn（含坐标 point）走 hierarchyBasedTap，
   # 跳过引导进主界面后 viewHierarchy 永不返回，flow/失败截图/清理全挂。
-  # 改脚本层 adb input tap 预置：pm clear 后首启，坐标点「简」切中文
-  # （localStorage qwitch.locale=zh-CN），再点「跳过引导」
-  # （qwitch.onboarding.completed.v1=1，见源码 onboardingPresets.ts），
-  # 两标记持久化，flows 不再 clearState、直达主界面。
-  # 坐标据 Run #14/#16 引导截图：简≈(78%,7.5%)，跳过≈(13%,95.5%)
-  # （Run #16 dark 用 96% 未生效，按钮中心约 95.5%，96% 疑落手势区）。
-  echo "== Seeding onboarding-done + zh-CN via adb taps =="
+  # 改脚本层 adb 预置：pm clear 后首启切中文，再跳过引导
+  # （localStorage qwitch.locale=zh-CN / qwitch.onboarding.completed.v1=1，
+  # 见源码 i18n/index.ts、onboardingPresets.ts），标记持久化，
+  # flows 不再 clearState、直达主界面。
+  # Run #18：切中文坐标点击生效，但跳过固定坐标两点均未命中。
+  # 改：uiautomator dump 定位「跳过引导」bounds 点中心（主路），
+  # 失败再多坐标扫点（x 8/11/14% × y 93–97.5%），每点后 dump 校验
+  # 已离开引导页（无「跳过引导」）/ 已进主界面（含「网关总览」）。
+  echo "== Seeding onboarding-done + zh-CN via adb =="
   dismiss_anr
   timeout -k 5 30 adb shell pm clear "$APP_ID" >/dev/null 2>&1 || true
   launch_app_foreground || true
@@ -145,30 +167,52 @@ seed_onboarding_done() {
   echo "== Seed screen ${w}x${h} =="
   screencap_retry screenshots/00-seed-onboarding-first.png
   dismiss_anr
-  timeout -k 5 15 adb shell input tap $(( w*78/100 )) $(( h*75/1000 )) || true
+  # 切中文：dump 定位「简」优先，坐标 (78%,7.5%) 兜底（Run #18 已证生效）
+  if dump_ui "$RESULTS_DIR/seed-onboarding-hierarchy.xml"; then
+    tap_text_center "简" "$RESULTS_DIR/seed-onboarding-hierarchy.xml" || \
+      timeout -k 5 15 adb shell input tap $(( w*78/100 )) $(( h*75/1000 )) || true
+  else
+    timeout -k 5 15 adb shell input tap $(( w*78/100 )) $(( h*75/1000 )) || true
+  fi
   sleep 3
   screencap_retry screenshots/00-seed-onboarding-zh.png
-  # 跳过引导：点击后截图+hierarchy 校验进主界面，未进则换 y 再点一次
-  local skip_y
-  for skip_y in 955 945; do
+  local attempt=0 seeded=0 xy x y
+  # 主路：dump 定位跳过按钮；兜底：多坐标扫点
+  for xy in "dump" "8 935" "11 935" "14 935" "8 955" "11 955" "14 955" "8 975" "11 975" "14 975" "11 920"; do
+    attempt=$((attempt+1))
     dismiss_anr
-    timeout -k 5 15 adb shell input tap $(( w*13/100 )) $(( h*skip_y/1000 )) || true
-    sleep 8
-    screencap_retry screenshots/00-seed-main.png
-    # 诊断：主界面 uiautomator dump 是否返回、是否含网关总览（区分
-    # 「仅转场挂」与「主界面 hierarchy 必挂」），结果进 results 供回收判读。
-    if timeout -k 5 25 adb shell uiautomator dump /sdcard/seed_dump.xml >/dev/null 2>&1; then
-      timeout -k 5 15 adb shell cat /sdcard/seed_dump.xml > "$RESULTS_DIR/seed-main-hierarchy.xml" 2>/dev/null || true
-      if grep -q "网关总览" "$RESULTS_DIR/seed-main-hierarchy.xml" 2>/dev/null; then
-        echo "== Seed OK: main hierarchy returned, contains 网关总览 (skip_y=${skip_y}/1000) =="
-        break
-      fi
-      echo "::warning::Seed dump returned but no 网关总览 at skip_y=${skip_y}/1000, retrying tap"
+    if [ "$xy" = "dump" ]; then
+      dump_ui "$RESULTS_DIR/seed-onboarding-hierarchy.xml" || continue
+      # 已不在引导页（上次点击其实生效）直接判成功
+      if ! grep -q "跳过引导" "$RESULTS_DIR/seed-onboarding-hierarchy.xml"; then seeded=1; break; fi
+      tap_text_center "跳过引导" "$RESULTS_DIR/seed-onboarding-hierarchy.xml" || continue
     else
-      echo "::warning::Seed uiautomator dump timed out on main UI (hierarchy may hang there too)"
-      break
+      x=${xy% *}; y=${xy#* }
+      echo "== Seed skip sweep tap x=${x}% y=${y}/1000 (attempt $attempt) =="
+      timeout -k 5 15 adb shell input tap $(( w*x/100 )) $(( h*y/1000 )) || true
+    fi
+    sleep 6
+    screencap_retry "screenshots/00-seed-main-attempt${attempt}.png"
+    if dump_ui "$RESULTS_DIR/seed-main-hierarchy.xml"; then
+      cp "$RESULTS_DIR/seed-main-hierarchy.xml" screenshots/seed-main-hierarchy.xml 2>/dev/null || true
+      if grep -q "网关总览" "$RESULTS_DIR/seed-main-hierarchy.xml"; then
+        echo "== Seed OK: main hierarchy contains 网关总览 (attempt $attempt) =="
+        seeded=1; break
+      fi
+      if ! grep -q "跳过引导" "$RESULTS_DIR/seed-main-hierarchy.xml"; then
+        echo "== Seed OK: left onboarding page (attempt $attempt, no 网关总览 in dump yet) =="
+        seeded=1; break
+      fi
+      echo "::warning::Seed attempt $attempt still on onboarding, continuing"
+    else
+      # dump 超时多半已进主界面（hierarchy 在主界面挂，Run #14）：
+      # 以截图留证并判成功，避免继续扫点误触主界面控件
+      echo "::warning::Seed dump timed out after attempt $attempt (likely on main UI), stopping sweep"
+      seeded=1; break
     fi
   done
+  screencap_retry screenshots/00-seed-main.png
+  [ "$seeded" = 1 ] || echo "::error::Seed failed: never left onboarding after $attempt attempts"
   timeout -k 5 15 adb shell am force-stop "$APP_ID" 2>/dev/null || true
   # pm clear 重置了运行时权限，补回通知权限免弹窗挡断言
   timeout -k 5 15 adb shell pm grant "$APP_ID" android.permission.POST_NOTIFICATIONS 2>/dev/null || true
