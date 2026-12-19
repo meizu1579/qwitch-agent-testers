@@ -1,0 +1,11 @@
+03:53:40.358 [ INFO] MAESTRO.logSystemInfo: ---- System Info ----
+03:53:40.360 [ INFO] MAESTRO.logSystemInfo: Maestro Version: 1.39.0
+03:53:40.361 [ INFO] MAESTRO.logSystemInfo: CI: github
+03:53:40.362 [ INFO] MAESTRO.logSystemInfo: OS Name: Linux
+03:53:40.362 [ INFO] MAESTRO.logSystemInfo: OS Version: 7.0.0-1024-azure
+03:53:40.362 [ INFO] MAESTRO.logSystemInfo: Architecture: amd64
+03:53:40.362 [ INFO] MAESTRO.logSystemInfo: Java Version: 17
+03:53:40.367 [ INFO] MAESTRO.logSystemInfo: Xcode Version: null
+03:53:40.373 [ INFO] MAESTRO.logSystemInfo: Flutter Version: Undefined
+03:53:40.378 [ INFO] MAESTRO.logSystemInfo: Flutter Channel: Undefined
+03:53:40.379 [ INFO] MAESTRO.logSystemInfo: ---------------------
